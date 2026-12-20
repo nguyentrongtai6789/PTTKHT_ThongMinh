@@ -1,30 +1,29 @@
-# Demo đề tài 13 — Phân loại nguy cơ học tập
+# Đề tài 13 — Phân loại nguy cơ học tập
 
-Ứng dụng Node.js chạy hoàn toàn trên máy cá nhân. Ứng dụng huấn luyện và so sánh Decision Tree, XGBoost và K-Means kết hợp phân loại theo nhãn đa số của cụm; sau đó cho phép nhập thông tin học tập để dự đoán nguy cơ và xem gợi ý hỗ trợ theo luật đơn giản.
+## Mục đích
 
-## Thành viên
-
-| Mã sinh viên | Họ tên | Vai trò gợi ý |
-|---|---|---|
-| K25DTCN431 | Phan Thành Giang | Khảo sát dữ liệu, EDA và mô tả dữ liệu |
-| K25DTCN438 | Nguyễn Đức Hiệu | Huấn luyện, so sánh và đánh giá mô hình |
-| K25DTCN455 | Nguyễn Trọng Tài — trưởng nhóm | Tích hợp demo, kiểm thử và điều phối báo cáo |
-
-Phân công trên là gợi ý ban đầu, nhóm có thể điều chỉnh theo thống nhất chung.
+Demo mô phỏng hệ thống hỗ trợ cố vấn học tập: dựa vào thông tin trước kỳ cuối, dự đoán nguy cơ điểm cuối kỳ dưới 10 và đưa ra gợi ý hỗ trợ đơn giản. Đây là nguyên mẫu học thuật, không dùng để đánh giá sinh viên thật hay thay thế quyết định của giảng viên.
 
 ## Dữ liệu
 
-Dùng `data/student-mat.csv` từ bộ **Student Performance** của UCI Machine Learning Repository, môn Toán. Dữ liệu có 395 dòng. Nhãn được định nghĩa là nguy cơ cao khi điểm cuối kỳ `G3 < 10`; `G3` chỉ dùng để tạo nhãn, không dùng làm đầu vào.
+Dùng 395 bản ghi môn Toán trong bộ [UCI Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance). Đầu vào gồm thời gian tự học (`studytime`), số lần trượt (`failures`), số buổi nghỉ (`absences`), điểm kỳ 1 (`G1`) và kỳ 2 (`G2`). Nhãn nguy cơ cao là `G3 < 10`; `G3` chỉ tạo nhãn, không làm đầu vào.
 
-Các đầu vào của demo: thời gian tự học, số lần trượt môn, số buổi nghỉ, điểm kỳ 1 và điểm kỳ 2. Vì `G1`/`G2` được dùng để dự đoán `G3`, diễn giải bài toán là dự đoán kết quả cuối kỳ sau khi đã có điểm hai kỳ trước. Không dùng các trường tuổi, giới tính hay sức khỏe trong demo.
+Dữ liệu là học sinh trung học ở Bồ Đào Nha, không đại diện cho PTIT. Vì dùng `G1`/`G2`, bài toán là dự đoán sau khi đã có điểm hai kỳ trước. Không đưa dữ liệu cá nhân thật vào demo.
 
-Nguồn: Cortez, P. & Silva, A. (2008), *Using Data Mining to Predict Secondary School Student Performance*, UCI Machine Learning Repository, <https://archive.ics.uci.edu/dataset/320/student+performance>.
+## Logic và thư viện
 
-Đây là dữ liệu học sinh trung học tại Bồ Đào Nha, chỉ dùng cho demo học thuật; không đại diện cho sinh viên PTIT. Không dùng kết quả để đánh giá cá nhân thật.
+Luồng xử lý: **CSV → tạo nhãn và chia train/validation/test → huấn luyện, so sánh → chọn theo F1 validation → nhập dữ liệu trên giao diện → dự đoán và gợi ý theo luật.**
 
-## Chạy local
+- `decision-tree`: Decision Tree dùng đặc trưng đã rời rạc hóa.
+- `@wlearn/xgboost`: XGBoost phân loại nhị phân trên đặc trưng số.
+- `ml-kmeans`: chia train thành 3 cụm; gán nhãn đa số của từng cụm để làm phương án phân loại.
+- Node.js built-in HTTP server phục vụ giao diện và API; HTML/JavaScript thuần cho UI. Không dùng Python, Java, database, GPU hay dịch vụ cloud.
 
-Yêu cầu: Node.js 20 trở lên và npm. Không cần cài Java, Python, database, GPU hay dịch vụ cloud.
+Dữ liệu được chia phân tầng xấp xỉ 60/20/20. Tiền xử lý/chia cụm chỉ fit trên train; mô hình được chọn bằng F1 validation, còn test dùng báo cáo kết quả cuối. `npm run train` xuất EDA và metric vào `reports/metrics.json`. Gợi ý học tập là các luật dễ giải thích, không phải mô hình AI riêng.
+
+## Cài đặt, kiểm tra và chạy
+
+Yêu cầu: Node.js 20+ và npm. Trong PowerShell:
 
 ```powershell
 Set-Location -LiteralPath 'D:\VB2\HK_3\PT&TKHT_Thong_Minh\BaiTapCuoiKHoa\de13-local'
@@ -34,32 +33,23 @@ npm run train
 npm start
 ```
 
-`npm install` chỉ cài các thư viện JavaScript của dự án, không cài lại Node.js. `npm run train` in thống kê EDA ngắn gọn, huấn luyện và ghi kết quả vào `reports/metrics.json`. `npm start` huấn luyện mô hình trong bộ nhớ rồi khởi chạy ứng dụng; đợi dòng `Local demo ready` trước khi mở <http://127.0.0.1:3000>.
+`npm run train` tạo báo cáo EDA/metric; `npm start` cũng huấn luyện các mô hình trong bộ nhớ khi khởi động, rồi chạy server local. Vì chưa lưu model, mỗi lần `npm start` sẽ train lại. Đợi dòng `Local demo ready`, sau đó mở <http://127.0.0.1:3000>.
 
-## Mô hình và đánh giá
+## Cách demo
 
-- **Decision Tree:** dùng các mức đặc trưng đã rời rạc hóa.
-- **XGBoost:** phân loại nhị phân nguy cơ.
-- **K-Means + majority classifier:** chuẩn hóa đặc trưng trên train set, phân cụm train set, gán lớp đa số cho từng cụm rồi áp dụng lên test set.
-- Tách dữ liệu phân tầng thành train/validation/test xấp xỉ 60/20/20. Chọn mô hình theo F1 trên validation; test chỉ dùng để báo cáo cuối. Lớp dương là nguy cơ cao.
-- Báo cáo Accuracy, Precision, Recall, F1 và confusion matrix trên test set.
-- Gợi ý học tập được tạo bằng luật dễ giải thích từ đặc trưng và kết quả dự đoán; đây không phải mô hình recommender đã huấn luyện.
+1. Nhập `studytime` (1–4), `failures` (0–4), `absences` (0–93), `G1` và `G2` (0–20).
+2. Chọn Decision Tree, XGBoost hoặc K-Means + majority classifier; bấm **Dự đoán**.
+3. Giải thích kết quả nguy cơ và các gợi ý; đổi mô hình để so sánh dự đoán.
+4. Bảng trên giao diện là metric trên test set, không phải độ tin cậy của riêng hồ sơ vừa nhập.
 
-## Cấu trúc
+## Cấu trúc và nhóm
 
-```text
-data/student-mat.csv    Dữ liệu mẫu
-public/index.html       Giao diện local
-src/data.js             Đọc dữ liệu, chia tập và chuẩn bị đặc trưng
-src/models.js           Huấn luyện, đánh giá và dự đoán
-src/server.js           HTTP server/API local
-src/train.js            Xuất báo cáo metric
-src/models.test.js      Kiểm thử
-reports/metrics.json    Được tạo bởi npm run train
-```
+- `src/data.js`: đọc dữ liệu, tạo nhãn, chia tập và chuẩn bị đặc trưng.
+- `src/models.js`: huấn luyện, đánh giá, dự đoán và gợi ý.
+- `src/train.js`: EDA và xuất `reports/metrics.json`.
+- `src/server.js`, `public/index.html`: API và giao diện local.
+- `src/models.test.js`: kiểm thử dữ liệu, chia tập, metric và dự đoán.
 
-## Giới hạn và phần cần trình bày trong báo cáo
+Thành viên: K25DTCN431 Phan Thành Giang (dữ liệu/EDA); K25DTCN438 Nguyễn Đức Hiệu (mô hình/kiểm thử); K25DTCN455 Nguyễn Trọng Tài (trưởng nhóm, tích hợp/báo cáo). Phân công này là đề xuất để nhóm xác nhận.
 
-- Kết quả phụ thuộc vào một dataset nhỏ, cũ và thuộc bối cảnh khác; metric không khẳng định mô hình phù hợp với PTIT.
-- K-Means là phân cụm không giám sát; bước gán lớp đa số giúp biến cụm thành phương án phân loại để so sánh.
-- Đây là demo local tối giản, chưa triển khai Kubernetes, PostgreSQL, monitoring production hay tự động deploy. Đề bài có nêu yêu cầu MLOps/CI/CD/Docker ở mức chung; xác nhận với giảng viên phần nào bắt buộc. Có thể bổ sung workflow CI và Docker sau khi demo chạy ổn.
+**Giới hạn:** dữ liệu nhỏ và khác bối cảnh PTIT; metric không chứng minh khả năng áp dụng thực tế. Đề bài còn nêu MLOps/CI/CD/Docker ở mức chung; xác nhận với giảng viên phần nào bắt buộc. Hiện demo chưa có lưu model, Docker hay CI.
