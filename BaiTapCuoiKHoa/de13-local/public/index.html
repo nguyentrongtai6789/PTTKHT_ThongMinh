@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo phân loại nguy cơ học tập</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+    body { margin: 0; }
+    main { max-width: 980px; margin: 36px auto; padding: 0 18px 40px; }
+    h1 { margin-bottom: 8px; font-size: 1.8rem; }
+    .muted { color: #5c667a; }
+    .panel {
+      margin-top: 20px; padding: 22px; background: white; border: 1px solid #e1e6ef;
+      border-radius: 12px; box-shadow: 0 6px 20px #1f35520d;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    label { display: block; font-size: .92rem; font-weight: 600; }
+    input, select {
+      width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px;
+      border: 1px solid #cbd3df; border-radius: 7px; background: white; font: inherit;
+    }
+    button {
+      margin-top: 18px; padding: 11px 18px; border: 0; border-radius: 7px;
+      color: white; background: #2457c5; font: inherit; font-weight: 650; cursor: pointer;
+    }
+    button:hover { background: #17439e; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 9px; text-align: left; border-bottom: 1px solid #e8ecf2; }
+    th { color: #4b5870; font-size: .86rem; }
+    .result { font-size: 1.2rem; font-weight: 750; }
+    .risk { color: #a52b2b; }
+    .safe { color: #23734b; }
+    .error { color: #a52b2b; }
+    ul { padding-left: 22px; }
+    .note { margin-top: 24px; font-size: .88rem; }
+    @media (max-width: 560px) { main { margin-top: 22px; } .panel { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Phân loại nguy cơ học tập</h1>
+    <div class="muted">Demo local dùng dữ liệu Student Performance (môn Toán).</div>
+
+    <section class="panel">
+      <h2>Thông tin học tập</h2>
+      <form id="prediction-form">
+        <div class="grid">
+          <label>Thời gian tự học mỗi tuần (1–4)
+            <input name="studytime" type="number" min="1" max="4" value="2" required>
+          </label>
+          <label>Số lần trượt môn trước đó
+            <input name="failures" type="number" min="0" max="4" value="0" required>
+          </label>
+          <label>Số buổi nghỉ học
+            <input name="absences" type="number" min="0" max="93" value="4" required>
+          </label>
+          <label>Điểm kỳ 1 (0–20)
+            <input name="G1" type="number" min="0" max="20" value="10" required>
+          </label>
+          <label>Điểm kỳ 2 (0–20)
+            <input name="G2" type="number" min="0" max="20" value="11" required>
+          </label>
+          <label>Mô hình
+            <select id="model" name="model"></select>
+          </label>
+        </div>
+        <button type="submit">Dự đoán</button>
+      </form>
+      <div id="prediction" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>So sánh mô hình</h2>
+      <div id="dataset-info" class="muted">Đang tải kết quả đánh giá…</div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Mô hình</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+          </thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <p class="muted">Lớp dương là nguy cơ cao (điểm cuối kỳ G3 &lt; 10).</p>
+    </section>
+
+    <p class="muted note">Kết quả chỉ phục vụ minh họa học tập, không phải đánh giá chính thức về sinh viên.</p>
+  </main>
+  <script>
+    const modelSelect = document.querySelector('#model');
+    const metricsBody = document.querySelector('#metrics');
+    const info = document.querySelector('#dataset-info');
+    const result = document.querySelector('#prediction');
+
+    async function loadMetrics() {
+      const response = await fetch('/api/metrics');
+      if (!response.ok) throw new Error('Không tải được kết quả đánh giá.');
+      const data = await response.json();
+      info.textContent = `${data.dataset} · ${data.totalRows} dòng · ${data.validationRows} validation · ${data.testRows} test · chọn theo F1 validation: ${data.bestModel}`;
+      metricsBody.replaceChildren(...data.metrics.map((metric) => {
+        const row = document.createElement('tr');
+        for (const value of [
+          metric.name,
+          metric.accuracy.toFixed(3),
+          metric.precision.toFixed(3),
+          metric.recall.toFixed(3),
+          metric.f1.toFixed(3),
+        ]) {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          row.append(cell);
+        }
+        return row;
+      }));
+      modelSelect.replaceChildren(...data.metrics.map((metric) => {
+        const option = document.createElement('option');
+        option.value = metric.name;
+        option.textContent = metric.name;
+        if (metric.name === data.bestModel) option.selected = true;
+        return option;
+      }));
+    }
+
+    document.querySelector('#prediction-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      result.textContent = 'Đang dự đoán…';
+      result.className = 'muted';
+      const formData = new FormData(event.currentTarget);
+      const features = Object.fromEntries(
+        ['studytime', 'failures', 'absences', 'G1', 'G2']
+          .map((key) => [key, Number(formData.get(key))]),
+      );
+      try {
+        const response = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ features, model: formData.get('model') }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Dự đoán thất bại.');
+        result.className = 'panel';
+        const heading = document.createElement('div');
+        heading.className = `result ${data.atRisk ? 'risk' : 'safe'}`;
+        heading.textContent = data.atRisk ? 'Mức nguy cơ: CẦN QUAN TÂM' : 'Mức nguy cơ: THẤP';
+        const detail = document.createElement('p');
+        detail.className = 'muted';
+        detail.textContent = `Mô hình: ${data.model}`;
+        const list = document.createElement('ul');
+        for (const suggestion of data.recommendations) {
+          const item = document.createElement('li');
+          item.textContent = suggestion;
+          list.append(item);
+        }
+        result.replaceChildren(heading, detail, list);
+      } catch (error) {
+        result.className = 'error';
+        result.textContent = error.message;
+      }
+    });
+
+    loadMetrics().catch((error) => {
+      info.className = 'error';
+      info.textContent = error.message;
+    });
+  </script>
+</body>
+</html>

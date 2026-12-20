@@ -1,0 +1,247 @@
+DANH SÁCH 20 ĐỀ TÀI DỰ ÁN CUỐI KHÓA
+HỌC PHẦN: PHÁT TRIỂN CÁC HỆ THỐNG THÔNG MINH (INT14151)
+
+
+
+
+HƯỚNG DẪN CHUNG VỀ YÊU CẦU DỰ ÁN
+Quy trình phát triển: Áp dụng MLOps / LLMOps / DevOps kết hợp CI/CD, Containerization (Docker), Monitoring, Model/Prompt Registry, Vector Database, và Automated Deployment.
+Đánh giá mô hình (CLO1): Mỗi đề tài yêu cầu thử nghiệm, so sánh tối thiểu từ 3-4 thuật toán/mô hình học máy/học sâu/LLM/Embedding khác nhau trước khi chọn phương án tối ưu.
+Triển khai hệ thống (CLO2): Thiết kế kiến trúc hoàn chỉnh.
+
+DANH SÁCH ĐỀ TÀI
+Đề tài 1: Hệ thống Khuyến nghị Sản phẩm Thương mại Điện tử theo Ngữ cảnh người dùng (Context-Aware E-commerce Recommender System)
+Nhóm dữ liệu chính: Dữ liệu có cấu trúc (Lịch sử giao dịch, tương tác người dùng, thuộc tính sản phẩm).
+Mô hình xử lý thông minh (CLO1): So sánh Collaborative Filtering (Matrix Factorization), Content-Based Filtering, LightGBM/XGBoost, và Deep Learning (Neural Collaborative Filtering - NCF).
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Tự động hóa pipeline dữ liệu với Apache Airflow / Prefect. Quản lý thử nghiệm mô hình với MLflow. Đóng gói backend FastAPI & Frontend React/Vue.js bằng Docker containers.
+Sản phẩm bàn giao: Mã nguồn MLOps pipeline, Web Dashboard giao dịch & gợi ý sản phẩm real-time, Báo cáo kỹ thuật chi tiết.
+Đề tài 2: Hệ thống Phát hiện Tin giả và Thông tin Sai lệch trên Mạng xã hội (Social Media Fake News Detector)
+Nhóm dữ liệu chính: Dữ liệu văn bản tiếng Việt/Tiếng Anh.
+Mô hình xử lý thông minh (CLO1): So sánh TF-IDF + Logistic Regression/SVM, Bi-LSTM, PhoBERT / RoBERTa, và Fine-tuned LLM (Llama/Gemini).
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Quản lý phiên bản dữ liệu và mô hình với DVC và MLflow. Xây dựng RESTful API bằng FastAPI / Flask. Giám sát độ trôi dữ liệu (Data Drift).
+Sản phẩm bàn giao: Browser Extension / Web Application kiểm tra tin giả, Pipeline tự động retrain mô hình, Báo cáo đánh giá hiệu năng.
+Đề tài 3: Hệ thống Điểm danh & Kiểm soát Ra Vào bằng Nhận dạng Khuôn mặt Real-time (AI-Powered Face Recognition Attendance System)
+Nhóm dữ liệu chính: Dữ liệu hình ảnh / Video stream.
+Mô hình xử lý thông minh (CLO1): So sánh Haar Cascade + LBPH, MTCNN + Facenet, RetinaFace + ArcFace, và YOLOv8-Face.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình DevOps / MLOps. Tích hợp luồng camera RTSP với OpenCV/WebRTC. Quản lý Vector DB khuôn mặt với Milvus/Qdrant. Microservices đóng gói bằng Docker & Docker Compose.
+Sản phẩm bàn giao: Web Admin quản lý điểm danh, Service nhận dạng thời gian thực độ độ trễ thấp, Báo cáo kiến trúc hệ thống.
+Đề tài 4: Hệ thống Phân tích Cảm xúc Khách hàng và Tự động Phân loại Đánh giá Sản phẩm (Customer Review Sentiment & Topic Analysis Platform)
+Nhóm dữ liệu chính: Dữ liệu văn bản (Đánh giá từ Tiki, Shopee, Google Reviews).
+Mô hình xử lý thông minh (CLO1): So sánh Naive Bayes, XGBoost + CountVectorizer, XLM-RoBERTa, và BERT-based Sentiment Classifier.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Pipeline cào dữ liệu tự động, tiền xử lý tiếng Việt (VnCoreNLP/underthesea). DVC cho dữ liệu. Triển khai Microservice/Serverless. Dashboard trực quan bằng Streamlit/React.
+Sản phẩm bàn giao: Web App phân tích cảm xúc & chủ đề bài viết, MLOps CI/CD Pipeline, Báo cáo đánh giá mô hình.
+Đề tài 5: Hệ thống Chẩn đoán Hình ảnh Y tế Tự động (Phát hiện Bệnh Phổi qua X-Ray) (Medical Imaging CAD System for Chest X-Ray)
+Nhóm dữ liệu chính: Dữ liệu hình ảnh y tế (Chest X-Ray Dataset).
+Mô hình xử lý thông minh (CLO1): So sánh ResNet50, EfficientNet-B4, DenseNet121, và Vision Transformer (ViT).
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Tích hợp Explainable AI (Grad-CAM). Quản lý Artifacts với W&B/MLflow. Triển khai CI/CD với GitLab CI / GitHub Actions Sản phẩm bàn giao: Ứng dụng Web chẩn đoán hình ảnh tích hợp bản đồ nhiệt Grad-CAM, Quy trình MLOps đầy đủ, Báo cáo thử nghiệm.
+Đề tài 6: Hệ thống Trợ lý Tự động Trả lời Câu hỏi Dựa trên Tài liệu Nội bộ (RAG-based Document QA Assistant)
+Nhóm dữ liệu chính: Dữ liệu văn bản phi cấu trúc (PDF, DOCX, TXT nội bộ).
+Mô hình xử lý thông minh (CLO1): So sánh các kỹ thuật Embedding (text-embedding-ada-002, BGE-M3, PhoBERT-embedding) kết hợp các LLM (Llama 3, Mistral, Gemini API).
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình DevOps / LLMOps. Đường ống RAG kết hợp LangChain / LlamaIndex và Vector Database (ChromaDB / FAISS). Đánh giá RAG bằng khung Ragas. Đóng gói Container & CI/CD Pipeline.
+Sản phẩm bàn giao: Web Chatbot thông minh tra cứu tài liệu, Hệ thống đánh giá RAG tự động, Báo cáo thiết kế kiến trúc LLMOps.
+Đề tài 7: Hệ thống Dự báo Nhu cầu Năng lượng và Phụ tải Điện Thông minh (Smart Grid Energy Demand Forecasting System)
+Nhóm dữ liệu chính: Dữ liệu chuỗi thời gian (Time-series data).
+Mô hình xử lý thông minh (CLO1): So sánh ARIMA/SARIMAX, Prophet, LSTM/GRU, và Temporal Fusion Transformer (TFT).
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Thu thập IoT qua MQTT / Kafka. Time-series DB (InfluxDB). Scheduled Retraining Pipeline.
+Sản phẩm bàn giao: Dashboard dự báo nhu cầu năng lượng, Đường ống dữ liệu Kafka-InfluxDB, Báo cáo đánh giá sai số (RMSE, MAPE).
+Đề tài 8: Hệ thống Phát hiện Giao dịch Gian lận Tín dụng và Ngân hàng (Real-time Credit Card Fraud Detection System)
+Nhóm dữ liệu chính: Dữ liệu giao dịch tài chính có cấu trúc (mất cân bằng lớp nghiêm trọng).
+Mô hình xử lý thông minh (CLO1): So sánh Random Forest, XGBoost, Isolation Forest, và Autoencoder Neural Network.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Feature Store với Feast. API độ trễ thấp (<50ms) với Redis Cache & FastAPI. Giám sát Model Drift & Auto retraining.
+Sản phẩm bàn giao: Service phát hiện gian lận thời gian thực, Hệ thống Feature Store & MLOps pipeline, Báo cáo tối ưu hóa FPR/TPR.
+Đề tài 9: Hệ thống Trợ lý Giám sát và Cảnh báo Báo động Giao thông (Smart Traffic Monitoring & Incident Detection)
+Nhóm dữ liệu chính: Dữ liệu Video / Hình ảnh giao thông từ Camera.
+Mô hình xử lý thông minh (CLO1): So sánh YOLOv5, YOLOv8, Faster R-CNN, và RT-DETR.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình DevOps / MLOps.
+Sản phẩm bàn giao: Web Dashboard đếm phương tiện và cảnh báo vi phạm, Pipeline tối ưu mô hình, Báo cáo kiến trúc triển khai.
+Đề tài 10: Hệ thống Tự động Chuyển đổi Giọng nói thành Văn bản và Tóm tắt Nội dung Cuộc họp (Speech-to-Text & Meeting Summarizer)
+Nhóm dữ liệu chính: Dữ liệu âm thanh (Audio/Speech) và Văn bản.
+Mô hình xử lý thông minh (CLO1): So sánh Wav2Vec 2.0, OpenAI Whisper (các phiên bản), Google Speech-to-Text kết hợp mô hình tóm tắt BART / T5.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình DevOps / MLOps. Tiền xử lý âm thanh (Noise reduction, VAD). Inference Service trên Container. CI/CD kiểm thử chỉ số WER tự động.
+Sản phẩm bàn giao: Web App nhận dạng giọng nói và tóm tắt biên bản cuộc họp, Pipeline MLOps, Báo cáo đánh giá WER/ROUGE.
+Đề tài 11: Hệ thống Định giá Bất động sản và Phân tích Xu hướng Thị trường (Automated Real Estate Valuation & Market Trend Analysis)
+Nhóm dữ liệu chính: Dữ liệu đa phương thức (Bảng thuộc tính, Vị trí địa lý GIS, Hình ảnh căn hộ).
+Mô hình xử lý thông minh (CLO1): So sánh Ridge/Lasso, CatBoost, Multi-modal Deep Learning (Tabular + CNN).
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Scrapy/Airflow thu thập dữ liệu tự động. Tích hợp Mapbox API. CI/CD cập nhật mô hình định giá định kỳ.
+Sản phẩm bàn giao: Website tra cứu định giá BĐS tích hợp bản đồ nhiệt, Pipeline ETL & MLOps tự động, Báo cáo đánh giá mô hình.
+Đề tài 12: Hệ thống Lọc Spam và Tin nhắn Độc hại trên Nền tảng Nhắn tin (Smart Anti-Spam & Malicious Content Filtering System)
+Nhóm dữ liệu chính: Dữ liệu văn bản chuỗi ngắn (SMS, Message, Comment).
+Mô hình xử lý thông minh (CLO1): So sánh SVM, Random Forest, Bi-GRU, và DistilBERT.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps / DevOps.
+Sản phẩm bàn giao: API Service lọc tin nhắn rác, Web Admin thống kê spam, Quy trình MLOps Feedback Loop.
+Đề tài 13: Hệ thống Gợi ý Lộ trình Học tập và Phân loại Trình độ Sinh viên (AI-Powered Adaptive Learning & Student Performance Prediction)
+Nhóm dữ liệu chính: Dữ liệu giáo dục có cấu trúc (Điểm số, thời gian học, tương tác LMS).
+Mô hình xử lý thông minh (CLO1): So sánh Decision Tree, XGBoost, K-Means + Classification.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình DevOps / MLOps. Web Portal kết nối PostgreSQL. Kubernetes / Docker Swarm với Auto-scaling. CI/CD tự động test code và ML model.
+Sản phẩm bàn giao: Web Portal hỗ trợ sinh viên & cố vấn học tập, Pipeline MLOps phân tích kết quả học tập, Báo cáo kỹ thuật.
+Đề tài 14: Hệ thống Nhận diện và Phân loại Tác phong Lái xe An toàn (Driver Drowsiness & Distraction Monitoring System)
+Nhóm dữ liệu chính: Dữ liệu Video / Stream hình ảnh khuôn mặt lái xe.
+Mô hình xử lý thông minh (CLO1): So sánh MediaPipe Face Mesh + EAR, CNN Custom, MobileNetV3, và ResNet-18.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình DevOps / MLOps. Tối ưu mô hình Edge (TFLite / ONNX Mobile). Cloud Dashboard đồng bộ cảnh báo. CI/CD cho Mobile/Edge App.
+Sản phẩm bàn giao: App / Web giám sát lái xe an toàn thời gian thực, Pipeline tối ưu mô hình Edge, Báo cáo đánh giá
+Đề tài 15: Hệ thống Tự động Trích xuất Thông tin từ Hóa đơn và Giấy tờ (Automated Invoice OCR & Information Extraction System)
+Nhóm dữ liệu chính: Dữ liệu hình ảnh tài liệu, hóa đơn, chứng từ.
+Mô hình xử lý thông minh (CLO1): So sánh Tesseract OCR + Regex, EasyOCR + CRF, PaddleOCR, và LayoutLMv3 / Donut.
+Kiến trúc & Quy trình phát triển (CLO2): Quy trình MLOps. Preprocessing pipeline tự động. FastAPI Microservice. DVC và Label Studio quản lý nhãn. Docker
+Sản phẩm bàn giao: Web App upload hóa đơn trích xuất Excel/JSON, MLOps pipeline xử lý tài liệu, Báo cáo đánh giá Precision/Recall.
+
+Đề tài 16: Hệ thống Chatbot Tư vấn Tuyển sinh và Đào tạo Đại học sử dụng RAG Đa tầng (Multi-hop RAG University Admission Chatbot)
+Nhóm dữ liệu chính: Quy chế tuyển sinh, chương trình đào tạo, sổ tay sinh viên, FAQ (PDF, DOCX, HTML, Bảng biểu).
+Mô hình xử lý thông minh (CLO1): So sánh các mô hình Embedding (PhoBERT-embedding, BGE-M3, OpenAI text-embedding-3-small) và các LLM (Llama-3-8B-Instruct, Mistral-7B, GPT-4o-mini, Gemini 1.5 Flash). So sánh RAG truyền thống vs GraphRAG / Hybrid Search (BM25 + Dense Vector).
+Kiến trúc & Quy trình phát triển (CLO2):
+Quy trình: LLMOps / DevOps.
+Xây dựng Vector Database (Qdrant / Milvus) hỗ trợ Hybrid Search & Reranking (Cohere / BGE-Reranker).
+Tự động hóa pipeline đánh giá chất lượng phản hồi bằng khung Ragas / TruLens (Faithfulness, Answer Relevance, Context Precision).
+Triển khai Backend bằng LangChain / LlamaIndex + FastAPI, Frontend React/Next.js.
+Quản lý Prompt & Model Versioning với LangSmith / Phoenix Arize. Triển khai CI/CD với GitHub Actions và Docker.
+Sản phẩm bàn giao: Web Chatbot tư vấn tuyển sinh tích hợp trích dẫn nguồn văn bản chuẩn xác, LLMOps Pipeline tự động kiểm thử và đánh giá, Báo cáo kỹ thuật.
+Đề tài 17: Trợ lý AI Hỗ trợ Lập trình và Tra cứu Codebase Nội bộ (AI Coding & Repository QA Assistant)
+Nhóm dữ liệu chính: Mã nguồn dự án (Python, Java, C++), tài liệu API, Commit history, Issue tracking.
+Mô hình xử lý thông minh (CLO1): So sánh các Code Embedding models (CodeBERT, Voyage-code-2, BGE-large) và Code-specialized LLMs (CodeLlama, DeepSeek-Coder, StarCoder2, Claude 3.5 Sonnet API). So sánh giữa Chunking theo hàm/lớp (AST Chunking) vs Chunking theo dòng cố định.
+Kiến trúc & Quy trình phát triển (CLO2):
+Quy trình: LLMOps / MLOps.
+Xây dựng Code Parser sử dụng Tree-sitter để phân tích cấu trúc cú pháp AST trước khi đưa vào Vector DB (ChromaDB / PGvector).
+Xây dựng Agentic RAG workflow (sử dụng LangGraph / AutoGen) cho phép tự động duyệt mã nguồn và viết Unit Test.
+Giám sát độ trễ suy luận, chi phí Token sử dụng LangChain Tracing / OpenTelemetry.
+Tích hợp Extension cho VS Code hoặc IDE / Web Dashboard.
+Sản phẩm bàn giao: IDE Extension / Web Service trợ lý lập trình, Pipeline tự động index codebase khi có Git Commit mới, Báo cáo đánh giá đo lường chỉ số Pass@k và BLEU/ROUGE.
+Đề tài 18: Hệ thống Trợ lý Pháp lý Tự động Tra cứu và Tóm tắt Văn bản Luật (Legal QA & Case Analysis RAG Agent)
+Nhóm dữ liệu chính: Văn bản quy phạm pháp luật, Luật doanh nghiệp, Bộ luật lao động, Bản án tiền lệ (PDF, TXT cấu trúc điều/khoản/điểm).
+Mô hình xử lý thông minh (CLO1): So sánh các kỹ thuật Chunking chuyên biệt cho văn bản pháp lý (Hierarchy-aware Chunking), các mô hình Embedding tiếng Việt (Vietnamese-bi-encoder, PhoBERT) và LLMs (Fine-tuned Vistral/BK-LM, Llama-3-70B via API, Gemini Pro). So sánh RAG thông thường vs Parent-Document Retriever.
+Kiến trúc & Quy trình phát triển (CLO2):
+Quy trình: LLMOps / DevOps.
+Cấu trúc hóa dữ liệu văn bản luật phức tạp bằng Knowledge Graph (Neo4j) kết hợp Vector Search (GraphRAG).
+Xây dựng bộ lọc chống ảo giác (Hallucination Guardrails) sử dụng NeMo Guardrails / Llama Guard để từ chối trả lời nếu thiếu căn cứ pháp lý.
+Đóng gói hệ thống dưới dạng Docker Container, triển khai CI/CD pipeline tự động hóa kiểm thử hồi quy (Regression Test for Prompts).
+Xây dựng giao diện Web cho phép tìm kiếm theo điều luật và xem bản so sánh đối chiếu.
+Sản phẩm bàn giao: Web Portal tra cứu & hỏi đáp pháp lý có trích dẫn điều khoản chính xác 100%, Hệ thống Guardrails lọc thông tin sai lệch, Báo cáo kiến trúc GraphRAG.
+Đề tài 19: Hệ thống Chatbot Hỗ trợ Chăm sóc Khách hàng Đa kênh dựa trên AI Agent & RAG (Multi-channel AI Customer Service Agent)
+Nhóm dữ liệu chính: Lịch sử trò chuyện chăm sóc khách hàng, tài liệu hướng dẫn sử dụng sản phẩm, thông tin tài khoản & đơn hàng (SQL DB).
+Mô hình xử lý thông minh (CLO1): So sánh các mô hình LLM trong nhiệm vụ gọi hàm (Function Calling / Tool Use) như GPT-4o-mini, Claude 3 Haiku, Llama-3-Instruct. So sánh RAG kết hợp Text-to-SQL tự động tra cứu dữ liệu đơn hàng.
+Kiến trúc & Quy trình phát triển (CLO2):
+Quy trình: LLMOps / DevOps.
+Xây dựng Multi-Agent System (sử dụng LangGraph / CrewAI): Agent 1 - Xử lý hỏi đáp chính sách (RAG), Agent 2 - Tra cứu đơn hàng (Text-to-SQL API), Agent 3 - Chuyển tư vấn viên người thật (Human-in-the-loop).
+Tích hợp đa kênh tiếp nhận (Web Widget, Facebook Messenger, Zalo Official Account via Webhook).
+Giám sát trải nghiệm người dùng, phân tích sentiment hội thoại và thống kê chi phí API real-time qua Grafana / LangSmith.
+Triển khai hạ tầng Microservices mở rộng linh hoạt với Docker & Kubernetes/Docker Swarm.
+Sản phẩm bàn giao: Web Widget & Integration Bot đa kênh, Hệ thống Multi-Agent tra cứu thông tin linh hoạt, Dashboard quản trị LLMOps.
+Đề tài 20: Hệ thống Phân tích và Tóm tắt Y văn / Báo cáo Nghiên cứu Khoa học Đa tài liệu (Multi-Document Scientific Research & Medical RAG Platform)
+Nhóm dữ liệu chính: Tập hợp bài báo khoa học, báo cáo nghiên cứu y học (PubMed, arXiv PDF Dataset).
+Mô hình xử lý thông minh (CLO1): So sánh các Embedding models chuyên biệt (SciBERT, BioBERT, SPECTER2) và LLMs (Llama-3-70B, Command-R+, GPT-4o). So sánh Map-Reduce / Refine Summarization Chain vs Long-context Window Processing.
+Kiến trúc & Quy trình phát triển (CLO2):
+Quy trình: LLMOps / MLOps.
+Xây dựng Pipeline tự động trích xuất cấu trúc bài báo (Abstract, Methodology, Results, Citations) từ PDF sử dụng GROBID / PyMuPDF.
+Thiết lập đường ống Contextual Compression & Re-ranking để tối ưu ngữ cảnh nạp vào LLM.
+Xây dựng CI/CD tự động đánh giá độ chính xác tóm tắt (ROUGE-1/2/L, BERTScore) và mức độ ảo giác (Faithfulness Rate).
+Triển khai API suy luận và Web Interface trực quan hóa mối liên hệ giữa các nghiên cứu.
+Sản phẩm bàn giao: Web Application phân tích & hỏi đáp báo cáo khoa học đa tài liệu, Pipeline MLOps/LLMOps xử lý tài liệu PDF quy mô lớn, Báo cáo đánh giá hiệu năng tóm tắt.
+III. BẢNG CẬP NHẬT TỔNG HỢP 20 ĐỀ TÀI DỰ ÁN
+
+STT
+Tên đề tài
+Dạng dữ liệu
+Quy trình áp dụng
+Công nghệ cốt lõi (Ops, ML & LLM)
+
+1
+Hệ thống Gợi ý Sản phẩm Thương mại Điện tử
+Bảng / Tương tác
+MLOps
+Airflow, MLflow, LightGBM/NCF, Docker
+2
+Hệ thống Phát hiện Tin giả Mạng xã hội
+Văn bản (NLP)
+MLOps
+DVC, PhoBERT, FastAPI, Evidently AI
+3
+Hệ thống Điểm danh khuôn mặt Real-time
+Hình ảnh / Video
+DevOps / MLOps
+ArcFace, Milvus Vector DB, Prometheus, Grafana
+4
+Hệ thống Phân tích Cảm xúc Khách hàng
+Văn bản (NLP)
+MLOps
+VnCoreNLP, XLM-RoBERTa, Streamlit, DVC
+5
+Hệ thống Chẩn đoán Hình ảnh Y tế (X-Ray)
+Ảnh Y tế
+MLOps
+Grad-CAM (XAI), EfficientNet, Kubernetes, W&B
+6
+Hệ thống Trợ lý QA Tài liệu Nội bộ
+Văn bản / Doc
+LLMOps / DevOps
+LangChain, ChromaDB, Llama 3, Ragas Framework
+7
+Hệ thống Dự báo Nhu cầu Năng lượng
+Chuỗi thời gian
+MLOps
+Kafka, InfluxDB, Prophet/TFT, Grafana
+8
+Hệ thống Phát hiện Giao dịch Gian lận Tín dụng
+Giao dịch tài chính
+MLOps
+Feast (Feature Store), XGBoost, Redis, FastAPI
+9
+Hệ thống Giám sát & Cảnh báo Giao thông
+Video Stream
+DevOps / MLOps
+YOLOv8, TensorRT, DeepSORT, RabbitMQ
+10
+Hệ thống Chuyển giọng nói & Tóm tắt Cuộc họp
+Âm thanh / Văn bản
+DevOps / MLOps
+Whisper, BART, Docker, GitHub Actions
+11
+Hệ thống Định giá Bất động sản
+Đa thức (Tabular + GIS + Image)
+MLOps
+Scrapy/Airflow, CatBoost, Folium, Docker
+12
+Hệ thống Lọc Spam & Tin nhắn Độc hại
+Văn bản ngắn
+MLOps / DevOps
+OnnxRuntime, Locust (Load test), Prometheus
+13
+Hệ thống Gợi ý Lộ trình Học tập Sinh viên
+Dữ liệu giáo dục
+DevOps / MLOps
+PostgreSQL, XGBoost, Docker Swarm, CI/CD
+14
+Hệ thống Giám sát Tác phong Lái xe An toàn
+Video / Stream
+DevOps / MLOps
+MediaPipe, TFLite/ONNX, Mobile App/Edge
+15
+Hệ thống Trích xuất Thông tin Hóa đơn (OCR)
+Hình ảnh tài liệu
+MLOps
+PaddleOCR, LayoutLMv3, Label Studio, DVC
+16
+Hệ thống Chatbot Tuyển sinh RAG Đa tầng
+Tài liệu / PDF / HTML
+LLMOps / DevOps
+Qdrant, BGE-M3, Llama 3, Ragas, LangSmith
+17
+Trợ lý AI Hỗ trợ Lập trình & Codebase QA
+Mã nguồn (Codebase)
+LLMOps / MLOps
+Tree-sitter AST, DeepSeek-Coder, LangGraph, PGvector
+18
+Hệ thống Trợ lý Pháp lý & GraphRAG Tra cứu Luật
+Văn bản Luật / Bản án
+LLMOps / DevOps
+GraphRAG (Neo4j), NeMo Guardrails, Vistral/Llama 3
+19
+Chatbot Chăm sóc Khách hàng Multi-Agent & RAG
+Hội thoại / SQL / Doc
+LLMOps / DevOps
+LangGraph, Text-to-SQL, Multi-channel Webhook, Docker
+20
+Hệ thống Phân tích & Tóm tắt Y văn / PDF Khoa học
+Bài báo PDF / Medical
+LLMOps / MLOps
+GROBID, BioBERT, Re-ranking, ROUGE/BERTScore CI/CD
+
+

@@ -1,0 +1,16 @@
+{
+  "name": "ptit-student-risk-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "train": "node src/train.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@wlearn/xgboost": "^0.3.0",
+    "decision-tree": "^1.0.0",
+    "ml-kmeans": "^7.0.1"
+  }
+}
