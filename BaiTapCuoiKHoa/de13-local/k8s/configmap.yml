@@ -1,0 +1,23 @@
+# ===========================================
+# ConfigMap - Application Configuration
+# ===========================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: student-prediction
+  labels:
+    app: student-prediction
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  LOG_LEVEL: "info"
+  
+  # Database (non-sensitive)
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "student_performance"
+  
+  # ML Model settings
+  MODEL_SELECTION_METRIC: "f1"
+  RISK_THRESHOLD: "6.5"

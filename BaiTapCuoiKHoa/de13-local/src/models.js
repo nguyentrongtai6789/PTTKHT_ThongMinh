@@ -73,9 +73,9 @@ async function createXGBoost(trainRows) {
   const model = await XGBModel.create({
     task: 'classification',
     objective: 'binary:logistic',
-    max_depth: 3,
+    max_depth: 4,
     eta: 0.1,
-    numRound: 30,
+    numRound: 50,
     verbosity: 0,
   });
   model.fit(
@@ -163,21 +163,45 @@ export async function trainModels(rows) {
 
 export function makeRecommendations(features, atRisk) {
   if (!atRisk) {
-    return ['Duy trì kế hoạch học tập hiện tại và theo dõi kết quả định kỳ.'];
+    return ['Duy trì phương pháp học tập hiện tại và theo dõi kết quả định kỳ.'];
   }
 
   const recommendations = [];
-  if (features.G2 < 10 || features.failures > 0) {
-    recommendations.push('Ôn lại phần kiến thức còn yếu và trao đổi với giảng viên khi cần.');
+  
+  // Gợi ý dựa trên điểm trước đó
+  if (features.previous_scores < 5) {
+    recommendations.push('Cần ôn lại kiến thức cơ bản và trao đổi với giảng viên về các phần còn yếu.');
+  } else if (features.previous_scores < 6.5) {
+    recommendations.push('Nên củng cố kiến thức các môn trước và làm thêm bài tập ứng dụng.');
   }
-  if (features.studytime <= 1) {
-    recommendations.push('Thử lập lịch tự học đều đặn hơn trong tuần.');
+  
+  // Gợi ý dựa trên giờ học
+  if (features.hours_studied < 10) {
+    recommendations.push('Tăng thời gian tự học lên ít nhất 15-20 giờ/tuần để nắm vững kiến thức.');
+  } else if (features.hours_studied < 15) {
+    recommendations.push('Cân nhắc tăng thêm giờ tự học và học nhóm để cải thiện hiệu quả.');
   }
-  if (features.absences > 5) {
-    recommendations.push('Theo dõi chuyên cần và hạn chế các buổi nghỉ không cần thiết.');
+  
+  // Gợi ý dựa trên chuyên cần
+  if (features.attendance < 75) {
+    recommendations.push('Cần đi học đầy đủ hơn - việc nghỉ học nhiều ảnh hưởng lớn đến kết quả.');
+  } else if (features.attendance < 85) {
+    recommendations.push('Cố gắng duy trì tỷ lệ chuyên cần trên 85% để không bỏ lỡ kiến thức.');
   }
+  
+  // Gợi ý dựa trên giờ ngủ
+  if (features.sleep_hours < 6) {
+    recommendations.push('Ngủ đủ 7-8 tiếng mỗi ngày để có sức khỏe và sự tập trung tốt hơn.');
+  }
+  
+  // Gợi ý về phụ đạo
+  if (features.tutoring_sessions === 0 && features.previous_scores < 6) {
+    recommendations.push('Nên đăng ký lớp phụ đạo hoặc nhờ bạn học giỏi hỗ trợ.');
+  }
+  
   if (recommendations.length === 0) {
-    recommendations.push('Theo dõi tiến độ học tập và trao đổi sớm nếu gặp khó khăn.');
+    recommendations.push('Theo dõi tiến độ học tập và trao đổi với cố vấn học tập nếu gặp khó khăn.');
   }
+  
   return recommendations;
 }

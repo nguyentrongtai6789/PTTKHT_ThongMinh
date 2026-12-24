@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "train": "node src/train.js",
-    "test": "node --test"
+    "test": "node --test",
+    "demo:check": "node scripts/demo-check.js"
   },
   "dependencies": {
     "@wlearn/xgboost": "^0.3.0",

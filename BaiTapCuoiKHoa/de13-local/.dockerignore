@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Build outputs
+dist/
+build/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation (not needed in container)
+docs/
+*.md
+!README.md
+
+# Test files
+*.test.js
+coverage/
+.nyc_output/
+
+# Local development
+.env.local
+.env.development
+
+# Reports (generated at runtime)
+reports/
+
+# Models (generated at runtime)
+models/
+
+# Kubernetes configs
+k8s/
+
+# GitHub workflows
+.github/

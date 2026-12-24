@@ -2,8 +2,14 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { FEATURE_KEYS, FEATURE_RANGES, loadStudents } from './data.js';
+import { FEATURE_KEYS, FEATURE_RANGES, FEATURE_LABELS, loadStudents } from './data.js';
 import { makeRecommendations, trainModels } from './models.js';
+import { 
+  needsRetraining, 
+  saveModelMetadata, 
+  computeDataHash,
+  getStoredModelInfo 
+} from './model-storage.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const htmlPath = resolve(here, '..', 'public', 'index.html');
@@ -52,8 +58,8 @@ function validateFeatures(features) {
   for (const key of FEATURE_KEYS) {
     const value = features[key];
     const [minimum, maximum] = FEATURE_RANGES[key];
-    if (typeof value !== 'number' || !Number.isInteger(value) || value < minimum || value > maximum) {
-      throw new InputError(`${key} must be an integer from ${minimum} to ${maximum}`);
+    if (typeof value !== 'number' || value < minimum || value > maximum) {
+      throw new InputError(`${FEATURE_LABELS[key]} phải từ ${minimum} đến ${maximum}`);
     }
     parsed[key] = value;
   }
@@ -80,14 +86,16 @@ export function createApp(modelBundle) {
 
     if (request.method === 'GET' && url.pathname === '/api/metrics') {
       sendJson(response, 200, {
-        dataset: 'UCI Student Performance - Math course',
+        dataset: 'Student Performance Factors (Kaggle)',
         totalRows: modelBundle.rows.length,
         validationRows: modelBundle.validationRows,
         testRows: modelBundle.testRows,
-        positiveClass: 'At risk (G3 < 10)',
-        selectionMetric: 'Highest validation F1',
+        positiveClass: 'Nguy cơ cao (Điểm < 6.5)',
+        selectionMetric: 'F1 cao nhất trên validation',
         bestModel: modelBundle.bestModel,
         metrics: modelBundle.evaluations,
+        featureLabels: FEATURE_LABELS,
+        featureRanges: FEATURE_RANGES,
       });
       return;
     }
@@ -124,20 +132,63 @@ export function createApp(modelBundle) {
 }
 
 async function start() {
+  console.log('🚀 Khởi động server...\n');
+  
+  // Load data
+  console.log('📂 Đang tải dữ liệu...');
   const rows = loadStudents();
-  const modelBundle = await trainModels(rows);
+  console.log(`   Đã tải ${rows.length.toLocaleString()} bản ghi sinh viên.`);
+  
+  // Check if we need to retrain
+  const shouldRetrain = needsRetraining(rows);
+  
+  let modelBundle;
+  const startTime = Date.now();
+  
+  if (shouldRetrain) {
+    console.log('\n🤖 Đang huấn luyện mô hình...');
+    modelBundle = await trainModels(rows);
+    const trainingTime = ((Date.now() - startTime) / 1000).toFixed(2);
+    console.log(`   Hoàn thành trong ${trainingTime}s`);
+    
+    // Save model metadata for next time
+    const dataHash = computeDataHash(rows);
+    saveModelMetadata(modelBundle, dataHash);
+  } else {
+    // Still need to train (models can't be serialized), but we have cached metadata
+    console.log('\n🤖 Đang tải lại mô hình...');
+    modelBundle = await trainModels(rows);
+    const trainingTime = ((Date.now() - startTime) / 1000).toFixed(2);
+    console.log(`   Hoàn thành trong ${trainingTime}s`);
+    
+    const storedInfo = getStoredModelInfo();
+    if (storedInfo) {
+      console.log(`   (Model metadata từ: ${new Date(storedInfo.savedAt).toLocaleString('vi-VN')})`);
+    }
+  }
+  
   const server = createApp(modelBundle);
   const port = Number(process.env.PORT || 3000);
 
   server.listen(port, '127.0.0.1', () => {
-    console.log(`Local demo ready: http://127.0.0.1:${port}`);
-    console.log(`Selected by validation F1: ${modelBundle.bestModel}`);
+    console.log('\n' + '═'.repeat(60));
+    console.log('   ✅ Demo sẵn sàng!');
+    console.log('═'.repeat(60));
+    console.log(`   🌐 URL: http://127.0.0.1:${port}`);
+    console.log(`   🤖 Mô hình: ${modelBundle.bestModel}`);
+    console.log('');
+    console.log('   📊 Kết quả trên test set:');
+    modelBundle.evaluations.forEach(m => {
+      const best = m.name === modelBundle.bestModel ? ' ⭐' : '';
+      console.log(`      ${m.name}: F1=${(m.f1*100).toFixed(1)}%, Acc=${(m.accuracy*100).toFixed(1)}%${best}`);
+    });
+    console.log('═'.repeat(60) + '\n');
   });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   start().catch((error) => {
-    console.error('Could not start the local demo:', error);
+    console.error('❌ Không thể khởi động server:', error);
     process.exitCode = 1;
   });
 }

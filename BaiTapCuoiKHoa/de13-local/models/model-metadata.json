@@ -1,0 +1,115 @@
+{
+  "version": "1.0.0",
+  "savedAt": "2026-12-22T16:25:43.096Z",
+  "dataHash": "deb0e95",
+  "totalRows": 6607,
+  "validationRows": 1322,
+  "testRows": 1321,
+  "bestModel": "XGBoost",
+  "validationMetrics": [
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.8063540090771558,
+      "precision": 0.8301886792452831,
+      "recall": 0.15120274914089346,
+      "f1": 0.2558139534883721,
+      "confusionMatrix": [
+        [
+          1022,
+          9
+        ],
+        [
+          247,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "XGBoost",
+      "accuracy": 0.8819969742813918,
+      "precision": 0.7896995708154506,
+      "recall": 0.6323024054982818,
+      "f1": 0.7022900763358778,
+      "confusionMatrix": [
+        [
+          982,
+          49
+        ],
+        [
+          107,
+          184
+        ]
+      ]
+    },
+    {
+      "name": "K-Means + majority classifier",
+      "accuracy": 0.7798789712556732,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "confusionMatrix": [
+        [
+          1031,
+          0
+        ],
+        [
+          291,
+          0
+        ]
+      ]
+    }
+  ],
+  "evaluations": [
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.8077214231642695,
+      "precision": 0.86,
+      "recall": 0.1482758620689655,
+      "f1": 0.2529411764705882,
+      "confusionMatrix": [
+        [
+          1024,
+          7
+        ],
+        [
+          247,
+          43
+        ]
+      ]
+    },
+    {
+      "name": "XGBoost",
+      "accuracy": 0.8849356548069645,
+      "precision": 0.7851239669421488,
+      "recall": 0.6551724137931034,
+      "f1": 0.7142857142857143,
+      "confusionMatrix": [
+        [
+          979,
+          52
+        ],
+        [
+          100,
+          190
+        ]
+      ]
+    },
+    {
+      "name": "K-Means + majority classifier",
+      "accuracy": 0.7804693414080243,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "confusionMatrix": [
+        [
+          1031,
+          0
+        ],
+        [
+          290,
+          0
+        ]
+      ]
+    }
+  ]
+}

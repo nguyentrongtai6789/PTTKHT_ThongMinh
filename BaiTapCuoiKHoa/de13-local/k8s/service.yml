@@ -1,0 +1,39 @@
+# ===========================================
+# Application Service
+# ===========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: student-prediction-service
+  namespace: student-prediction
+  labels:
+    app: student-prediction
+spec:
+  type: LoadBalancer
+  selector:
+    app: student-prediction
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+      protocol: TCP
+
+---
+# NodePort Service (alternative for local/on-prem)
+apiVersion: v1
+kind: Service
+metadata:
+  name: student-prediction-nodeport
+  namespace: student-prediction
+  labels:
+    app: student-prediction
+spec:
+  type: NodePort
+  selector:
+    app: student-prediction
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+      nodePort: 30000
+      protocol: TCP

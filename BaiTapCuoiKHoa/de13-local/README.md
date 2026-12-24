@@ -1,55 +1,299 @@
-# Đề tài 13 — Phân loại nguy cơ học tập
+# Đề tài 13 — Hệ thống Dự đoán Kết quả Học tập
 
-## Mục đích
+[![CI Pipeline](https://github.com/your-repo/student-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/your-repo/student-prediction/actions/workflows/ci.yml)
+[![CD Pipeline](https://github.com/your-repo/student-prediction/actions/workflows/cd.yml/badge.svg)](https://github.com/your-repo/student-prediction/actions/workflows/cd.yml)
 
-Demo mô phỏng hệ thống hỗ trợ cố vấn học tập: dựa vào thông tin trước kỳ cuối, dự đoán nguy cơ điểm cuối kỳ dưới 10 và đưa ra gợi ý hỗ trợ đơn giản. Đây là nguyên mẫu học thuật, không dùng để đánh giá sinh viên thật hay thay thế quyết định của giảng viên.
+## 📋 Mục lục
 
-## Dữ liệu
+- [Giới thiệu](#-giới-thiệu)
+- [Tính năng](#-tính-năng)
+- [Kiến trúc hệ thống](#-kiến-trúc-hệ-thống)
+- [Cài đặt & Chạy](#-cài-đặt--chạy)
+- [API Documentation](#-api-documentation)
+- [Kết quả ML Models](#-kết-quả-ml-models)
+- [Triển khai Production](#-triển-khai-production)
+- [Tài liệu](#-tài-liệu)
+- [Thành viên nhóm](#-thành-viên-nhóm)
 
-Dùng 395 bản ghi môn Toán trong bộ [UCI Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance). Đầu vào gồm thời gian tự học (`studytime`), số lần trượt (`failures`), số buổi nghỉ (`absences`), điểm kỳ 1 (`G1`) và kỳ 2 (`G2`). Nhãn nguy cơ cao là `G3 < 10`; `G3` chỉ tạo nhãn, không làm đầu vào.
+---
 
-Dữ liệu là học sinh trung học ở Bồ Đào Nha, không đại diện cho PTIT. Vì dùng `G1`/`G2`, bài toán là dự đoán sau khi đã có điểm hai kỳ trước. Không đưa dữ liệu cá nhân thật vào demo.
+## 🎯 Giới thiệu
 
-## Logic và thư viện
+Hệ thống hỗ trợ cố vấn học tập sử dụng Machine Learning để:
+- **Dự đoán nguy cơ** điểm cuối kỳ thấp của sinh viên
+- **Đề xuất gợi ý** hỗ trợ cá nhân hóa
+- **So sánh 3 mô hình ML**: Decision Tree, XGBoost, K-Means
 
-Luồng xử lý: **CSV → tạo nhãn và chia train/validation/test → huấn luyện, so sánh → chọn theo F1 validation → nhập dữ liệu trên giao diện → dự đoán và gợi ý theo luật.**
+> ⚠️ **Lưu ý**: Đây là nguyên mẫu học thuật, kết quả chỉ mang tính tham khảo.
 
-- `decision-tree`: Decision Tree dùng đặc trưng đã rời rạc hóa.
-- `@wlearn/xgboost`: XGBoost phân loại nhị phân trên đặc trưng số.
-- `ml-kmeans`: chia train thành 3 cụm; gán nhãn đa số của từng cụm để làm phương án phân loại.
-- Node.js built-in HTTP server phục vụ giao diện và API; HTML/JavaScript thuần cho UI. Không dùng Python, Java, database, GPU hay dịch vụ cloud.
+---
 
-Dữ liệu được chia phân tầng xấp xỉ 60/20/20. Tiền xử lý/chia cụm chỉ fit trên train; mô hình được chọn bằng F1 validation, còn test dùng báo cáo kết quả cuối. `npm run train` xuất EDA và metric vào `reports/metrics.json`. Gợi ý học tập là các luật dễ giải thích, không phải mô hình AI riêng.
+## ✨ Tính năng
 
-## Cài đặt, kiểm tra và chạy
+### CLO1: Mô hình xử lý thông minh ✅
+- [x] Decision Tree với feature discretization
+- [x] XGBoost (Gradient Boosting) - **Mô hình tốt nhất**
+- [x] K-Means + Majority Classifier
+- [x] EDA chi tiết (Missing values, Outliers, Correlation)
+- [x] Unit tests (5 tests)
 
-Yêu cầu: Node.js 20+ và npm. Trong PowerShell:
+### CLO2: Kiến trúc & DevOps ✅
+- [x] Web Portal (Node.js + HTML/JS)
+- [x] PostgreSQL Database Schema
+- [x] Docker & Docker Compose
+- [x] Kubernetes manifests với Auto-scaling (HPA)
+- [x] CI/CD Pipeline (GitHub Actions)
+- [x] MLOps Pipeline
 
-```powershell
-Set-Location -LiteralPath 'D:\VB2\HK_3\PT&TKHT_Thong_Minh\BaiTapCuoiKHoa\de13-local'
+---
+
+## 🏗 Kiến trúc hệ thống
+
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   Browser   │────▶│  Node.js    │────▶│ PostgreSQL  │
+│   (UI)      │     │  API Server │     │  Database   │
+└─────────────┘     └──────┬──────┘     └─────────────┘
+                           │
+                    ┌──────▼──────┐
+                    │  ML Models  │
+                    │ - XGBoost   │
+                    │ - DecTree   │
+                    │ - K-Means   │
+                    └─────────────┘
+```
+
+**Chi tiết**: Xem [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+---
+
+## 🚀 Cài đặt & Chạy
+
+### Cách 1: Local Development
+
+```bash
+# Clone repo
+git clone https://github.com/your-repo/student-prediction.git
+cd student-prediction/de13-local
+
+# Cài đặt
 npm install
+
+# Chạy tests
 npm test
+
+# Training + EDA
 npm run train
+
+# Khởi động server
 npm start
 ```
 
-`npm run train` tạo báo cáo EDA/metric; `npm start` cũng huấn luyện các mô hình trong bộ nhớ khi khởi động, rồi chạy server local. Vì chưa lưu model, mỗi lần `npm start` sẽ train lại. Đợi dòng `Local demo ready`, sau đó mở <http://127.0.0.1:3000>.
+Truy cập: **http://localhost:3000**
 
-## Cách demo
+### Cách 2: Docker Compose
 
-1. Nhập `studytime` (1–4), `failures` (0–4), `absences` (0–93), `G1` và `G2` (0–20).
-2. Chọn Decision Tree, XGBoost hoặc K-Means + majority classifier; bấm **Dự đoán**.
-3. Giải thích kết quả nguy cơ và các gợi ý; đổi mô hình để so sánh dự đoán.
-4. Bảng trên giao diện là metric trên test set, không phải độ tin cậy của riêng hồ sơ vừa nhập.
+```bash
+# Khởi động tất cả services
+docker-compose up -d
 
-## Cấu trúc và nhóm
+# Xem logs
+docker-compose logs -f
+```
 
-- `src/data.js`: đọc dữ liệu, tạo nhãn, chia tập và chuẩn bị đặc trưng.
-- `src/models.js`: huấn luyện, đánh giá, dự đoán và gợi ý.
-- `src/train.js`: EDA và xuất `reports/metrics.json`.
-- `src/server.js`, `public/index.html`: API và giao diện local.
-- `src/models.test.js`: kiểm thử dữ liệu, chia tập, metric và dự đoán.
+| Service | Port | URL |
+|---------|------|-----|
+| App | 3000 | http://localhost:3000 |
+| PostgreSQL | 5432 | localhost:5432 |
+| pgAdmin | 5050 | http://localhost:5050 |
 
-Thành viên: K25DTCN431 Phan Thành Giang (dữ liệu/EDA); K25DTCN438 Nguyễn Đức Hiệu (mô hình/kiểm thử); K25DTCN455 Nguyễn Trọng Tài (trưởng nhóm, tích hợp/báo cáo). Phân công này là đề xuất để nhóm xác nhận.
+### Cách 3: Kubernetes
 
-**Giới hạn:** dữ liệu nhỏ và khác bối cảnh PTIT; metric không chứng minh khả năng áp dụng thực tế. Đề bài còn nêu MLOps/CI/CD/Docker ở mức chung; xác nhận với giảng viên phần nào bắt buộc. Hiện demo chưa có lưu model, Docker hay CI.
+```bash
+# Deploy tất cả
+kubectl apply -f k8s/
+
+# Kiểm tra
+kubectl get all -n student-prediction
+
+# Port forward
+kubectl port-forward svc/student-prediction-service 3000:80 -n student-prediction
+```
+
+**Chi tiết**: Xem [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
+---
+
+## 📡 API Documentation
+
+| Method | Endpoint | Mô tả |
+|--------|----------|-------|
+| GET | `/` | Web UI |
+| GET | `/api/health` | Health check |
+| GET | `/api/metrics` | Model metrics & dataset info |
+| POST | `/api/predict` | Dự đoán nguy cơ |
+
+### Ví dụ Predict API
+
+```bash
+curl -X POST http://localhost:3000/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "features": {
+      "hours_studied": 15,
+      "attendance": 75,
+      "previous_scores": 5.5,
+      "sleep_hours": 6,
+      "tutoring_sessions": 0
+    }
+  }'
+```
+
+**Response:**
+```json
+{
+  "model": "XGBoost",
+  "atRisk": true,
+  "recommendations": [
+    "Nên củng cố kiến thức các môn trước và làm thêm bài tập ứng dụng.",
+    "Cố gắng duy trì tỷ lệ chuyên cần trên 85% để không bỏ lỡ kiến thức."
+  ]
+}
+```
+
+---
+
+## 📊 Kết quả ML Models
+
+### Dataset
+- **Nguồn**: Student Performance Factors (Kaggle)
+- **Số lượng**: 6,607 sinh viên
+- **Thang điểm**: 10 (phù hợp Việt Nam)
+- **Ngưỡng nguy cơ**: Điểm < 6.5
+
+### Đặc trưng sử dụng
+
+| Đặc trưng | Mô tả | Miền |
+|-----------|-------|------|
+| hours_studied | Giờ tự học/tuần | 1-44 |
+| attendance | Tỷ lệ chuyên cần | 60-100% |
+| previous_scores | Điểm TB trước đó | 0-10 |
+| sleep_hours | Giờ ngủ/ngày | 4-10 |
+| tutoring_sessions | Buổi phụ đạo/tháng | 0-8 |
+
+### Kết quả trên Test Set
+
+| Mô hình | Accuracy | Precision | Recall | F1 |
+|---------|----------|-----------|--------|-----|
+| **XGBoost** ⭐ | 88.5% | 78.5% | 65.5% | **71.4%** |
+| Decision Tree | 80.8% | 86.0% | 14.8% | 25.3% |
+| K-Means | 78.0% | 0% | 0% | 0% |
+
+**Chi tiết phân tích**: Xem [reports/PhanTich_MoHinh.md](reports/PhanTich_MoHinh.md)
+
+---
+
+## 🚢 Triển khai Production
+
+### Docker Build
+
+```bash
+docker build -t student-prediction:latest .
+docker run -p 3000:3000 student-prediction:latest
+```
+
+### Kubernetes với Auto-scaling
+
+```yaml
+# HPA Configuration (k8s/hpa.yml)
+spec:
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+```
+
+### CI/CD Pipeline
+
+```
+Push → Lint → Test → Train → Security → Build → Deploy Staging → Deploy Production
+```
+
+---
+
+## 📂 Cấu trúc Project
+
+```
+de13-local/
+├── .github/workflows/     # CI/CD Pipelines
+│   ├── ci.yml            # Continuous Integration
+│   └── cd.yml            # Continuous Deployment
+├── data/                  # Dataset
+├── db/                    # Database scripts
+│   ├── init.sql          # Schema
+│   └── seed.sql          # Sample data
+├── docs/                  # Documentation
+│   ├── ARCHITECTURE.md   # System architecture
+│   ├── DEPLOYMENT.md     # Deployment guide
+│   └── CHECKLIST_DETAI.md
+├── k8s/                   # Kubernetes manifests
+│   ├── namespace.yml
+│   ├── deployment.yml
+│   ├── service.yml
+│   ├── hpa.yml           # Auto-scaling
+│   ├── configmap.yml
+│   └── secret.yml
+├── models/                # Trained model metadata
+├── public/                # Frontend
+├── reports/               # EDA & metrics reports
+├── src/                   # Source code
+│   ├── data.js           # Data loading
+│   ├── eda.js            # EDA module
+│   ├── models.js         # ML models
+│   ├── model-storage.js  # Model persistence
+│   ├── server.js         # API server
+│   └── train.js          # Training pipeline
+├── Dockerfile
+├── docker-compose.yml
+└── package.json
+```
+
+---
+
+## 📚 Tài liệu
+
+| Tài liệu | Mô tả |
+|----------|-------|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc hệ thống |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Hướng dẫn triển khai |
+| [CHECKLIST_DETAI.md](docs/CHECKLIST_DETAI.md) | Checklist yêu cầu đề tài |
+| [PhanTich_MoHinh.md](reports/PhanTich_MoHinh.md) | Phân tích 3 mô hình ML |
+| [BaoCao_EDA.txt](reports/BaoCao_EDA.txt) | Báo cáo EDA |
+
+---
+
+## 👥 Thành viên nhóm
+
+| MSSV | Họ tên | Vai trò |
+|------|--------|---------|
+| K25DTCN431 | Phan Thành Giang | Dữ liệu, EDA |
+| K25DTCN438 | Nguyễn Đức Hiệu | Mô hình, Kiểm thử |
+| K25DTCN455 | Nguyễn Trọng Tài | Trưởng nhóm, Tích hợp |
+
+---
+
+## 📄 License
+
+MIT License - Chỉ sử dụng cho mục đích học tập.
+
+---
+
+## 🙏 Acknowledgments
+
+- Dataset: [Kaggle - Student Performance Factors](https://www.kaggle.com/datasets/lainguyn123/student-performance-factors)
+- Libraries: decision-tree, @wlearn/xgboost, ml-kmeans

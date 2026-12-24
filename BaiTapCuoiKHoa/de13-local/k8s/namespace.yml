@@ -1,0 +1,10 @@
+# ===========================================
+# Kubernetes Namespace
+# ===========================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: student-prediction
+  labels:
+    app: student-prediction
+    environment: production

@@ -1,0 +1,802 @@
+{
+  "generatedAt": "2026-12-22T16:25:42.027Z",
+  "datasetInfo": {
+    "name": "Student Performance Factors",
+    "source": "Kaggle",
+    "totalRecords": 6607,
+    "features": 5,
+    "targetVariable": "examScore (thang 10)",
+    "riskThreshold": "< 6.5"
+  },
+  "missingValues": {
+    "totalRows": 6607,
+    "missingByFeature": {
+      "hours_studied": {
+        "count": 0,
+        "percentage": 0
+      },
+      "attendance": {
+        "count": 0,
+        "percentage": 0
+      },
+      "previous_scores": {
+        "count": 0,
+        "percentage": 0
+      },
+      "sleep_hours": {
+        "count": 0,
+        "percentage": 0
+      },
+      "tutoring_sessions": {
+        "count": 0,
+        "percentage": 0
+      },
+      "examScore": {
+        "count": 0,
+        "percentage": 0
+      }
+    },
+    "totalMissing": 0,
+    "hasMissing": false
+  },
+  "classDistribution": {
+    "totalSamples": 6607,
+    "classes": {
+      "atRisk": {
+        "label": "Nguy cơ cao (điểm < 6.5)",
+        "count": 1452,
+        "percentage": 21.98
+      },
+      "lowRisk": {
+        "label": "Nguy cơ thấp (điểm >= 6.5)",
+        "count": 5155,
+        "percentage": 78.02
+      }
+    },
+    "imbalanceRatio": 3.55,
+    "isImbalanced": true,
+    "recommendation": "Dữ liệu mất cân bằng đáng kể. Nên cân nhắc: class weights, oversampling (SMOTE), hoặc chọn metric phù hợp (F1, AUC-ROC)."
+  },
+  "featureStatistics": {
+    "hours_studied": {
+      "count": 6607,
+      "min": 1,
+      "max": 44,
+      "mean": 19.9753,
+      "median": 20,
+      "std": 5.9901,
+      "variance": 35.8818,
+      "q1": 16,
+      "q3": 24,
+      "iqr": 8,
+      "mode": 20,
+      "skewness": 0.0135,
+      "kurtosis": 0.0168,
+      "label": "Số giờ tự học/tuần",
+      "range": [
+        1,
+        44
+      ]
+    },
+    "attendance": {
+      "count": 6607,
+      "min": 60,
+      "max": 100,
+      "mean": 79.9774,
+      "median": 80,
+      "std": 11.5466,
+      "variance": 133.324,
+      "q1": 70,
+      "q3": 90,
+      "iqr": 20,
+      "mode": 67,
+      "skewness": 0.0137,
+      "kurtosis": -1.1944,
+      "label": "Tỷ lệ chuyên cần (%)",
+      "range": [
+        60,
+        100
+      ]
+    },
+    "previous_scores": {
+      "count": 6607,
+      "min": 5,
+      "max": 10,
+      "mean": 7.5071,
+      "median": 7.5,
+      "std": 1.4399,
+      "variance": 2.0732,
+      "q1": 6.3,
+      "q3": 8.8,
+      "iqr": 2.5,
+      "mode": 6.6,
+      "skewness": -0.0037,
+      "kurtosis": -1.1911,
+      "label": "Điểm trung bình trước đó (0-10)",
+      "range": [
+        0,
+        10
+      ]
+    },
+    "sleep_hours": {
+      "count": 6607,
+      "min": 4,
+      "max": 10,
+      "mean": 7.0291,
+      "median": 7,
+      "std": 1.468,
+      "variance": 2.1551,
+      "q1": 6,
+      "q3": 8,
+      "iqr": 2,
+      "mode": 7,
+      "skewness": -0.0238,
+      "kurtosis": -0.5042,
+      "label": "Số giờ ngủ trung bình/ngày",
+      "range": [
+        4,
+        10
+      ]
+    },
+    "tutoring_sessions": {
+      "count": 6607,
+      "min": 0,
+      "max": 8,
+      "mean": 1.4937,
+      "median": 1,
+      "std": 1.2305,
+      "variance": 1.5141,
+      "q1": 1,
+      "q3": 2,
+      "iqr": 1,
+      "mode": 1,
+      "skewness": 0.8153,
+      "kurtosis": 0.6423,
+      "label": "Số buổi phụ đạo/tháng",
+      "range": [
+        0,
+        8
+      ]
+    }
+  },
+  "targetStatistics": {
+    "count": 6607,
+    "min": 5.5,
+    "max": 10.1,
+    "mean": 6.7236,
+    "median": 6.7,
+    "std": 0.389,
+    "variance": 0.1513,
+    "q1": 6.5,
+    "q3": 6.9,
+    "iqr": 0.4,
+    "mode": 6.8,
+    "skewness": 1.6444,
+    "kurtosis": 10.5665
+  },
+  "histograms": {
+    "hours_studied": [
+      {
+        "binStart": 1,
+        "binEnd": 6.38,
+        "count": 76,
+        "percentage": 1.15
+      },
+      {
+        "binStart": 6.38,
+        "binEnd": 11.75,
+        "count": 435,
+        "percentage": 6.58
+      },
+      {
+        "binStart": 11.75,
+        "binEnd": 17.13,
+        "count": 1726,
+        "percentage": 26.12
+      },
+      {
+        "binStart": 17.13,
+        "binEnd": 22.5,
+        "count": 2140,
+        "percentage": 32.39
+      },
+      {
+        "binStart": 22.5,
+        "binEnd": 27.88,
+        "count": 1549,
+        "percentage": 23.44
+      },
+      {
+        "binStart": 27.88,
+        "binEnd": 33.25,
+        "count": 599,
+        "percentage": 9.07
+      },
+      {
+        "binStart": 33.25,
+        "binEnd": 38.63,
+        "count": 73,
+        "percentage": 1.1
+      },
+      {
+        "binStart": 38.63,
+        "binEnd": 44,
+        "count": 9,
+        "percentage": 0.14
+      }
+    ],
+    "attendance": [
+      {
+        "binStart": 60,
+        "binEnd": 65,
+        "count": 740,
+        "percentage": 11.2
+      },
+      {
+        "binStart": 65,
+        "binEnd": 70,
+        "count": 833,
+        "percentage": 12.61
+      },
+      {
+        "binStart": 70,
+        "binEnd": 75,
+        "count": 823,
+        "percentage": 12.46
+      },
+      {
+        "binStart": 75,
+        "binEnd": 80,
+        "count": 858,
+        "percentage": 12.99
+      },
+      {
+        "binStart": 80,
+        "binEnd": 85,
+        "count": 842,
+        "percentage": 12.74
+      },
+      {
+        "binStart": 85,
+        "binEnd": 90,
+        "count": 765,
+        "percentage": 11.58
+      },
+      {
+        "binStart": 90,
+        "binEnd": 95,
+        "count": 832,
+        "percentage": 12.59
+      },
+      {
+        "binStart": 95,
+        "binEnd": 100,
+        "count": 914,
+        "percentage": 13.83
+      }
+    ],
+    "previous_scores": [
+      {
+        "binStart": 5,
+        "binEnd": 5.63,
+        "count": 848,
+        "percentage": 12.83
+      },
+      {
+        "binStart": 5.63,
+        "binEnd": 6.25,
+        "count": 755,
+        "percentage": 11.43
+      },
+      {
+        "binStart": 6.25,
+        "binEnd": 6.88,
+        "count": 834,
+        "percentage": 12.62
+      },
+      {
+        "binStart": 6.88,
+        "binEnd": 7.5,
+        "count": 803,
+        "percentage": 12.15
+      },
+      {
+        "binStart": 7.5,
+        "binEnd": 8.13,
+        "count": 909,
+        "percentage": 13.76
+      },
+      {
+        "binStart": 8.13,
+        "binEnd": 8.75,
+        "count": 798,
+        "percentage": 12.08
+      },
+      {
+        "binStart": 8.75,
+        "binEnd": 9.38,
+        "count": 783,
+        "percentage": 11.85
+      },
+      {
+        "binStart": 9.38,
+        "binEnd": 10,
+        "count": 877,
+        "percentage": 13.27
+      }
+    ],
+    "sleep_hours": [
+      {
+        "binStart": 4,
+        "binEnd": 4.75,
+        "count": 309,
+        "percentage": 4.68
+      },
+      {
+        "binStart": 4.75,
+        "binEnd": 5.5,
+        "count": 695,
+        "percentage": 10.52
+      },
+      {
+        "binStart": 5.5,
+        "binEnd": 6.25,
+        "count": 1376,
+        "percentage": 20.83
+      },
+      {
+        "binStart": 6.25,
+        "binEnd": 7,
+        "count": 0,
+        "percentage": 0
+      },
+      {
+        "binStart": 7,
+        "binEnd": 7.75,
+        "count": 1741,
+        "percentage": 26.35
+      },
+      {
+        "binStart": 7.75,
+        "binEnd": 8.5,
+        "count": 1399,
+        "percentage": 21.17
+      },
+      {
+        "binStart": 8.5,
+        "binEnd": 9.25,
+        "count": 775,
+        "percentage": 11.73
+      },
+      {
+        "binStart": 9.25,
+        "binEnd": 10,
+        "count": 312,
+        "percentage": 4.72
+      }
+    ],
+    "tutoring_sessions": [
+      {
+        "binStart": 0,
+        "binEnd": 1,
+        "count": 1513,
+        "percentage": 22.9
+      },
+      {
+        "binStart": 1,
+        "binEnd": 2,
+        "count": 2179,
+        "percentage": 32.98
+      },
+      {
+        "binStart": 2,
+        "binEnd": 3,
+        "count": 1649,
+        "percentage": 24.96
+      },
+      {
+        "binStart": 3,
+        "binEnd": 4,
+        "count": 836,
+        "percentage": 12.65
+      },
+      {
+        "binStart": 4,
+        "binEnd": 5,
+        "count": 301,
+        "percentage": 4.56
+      },
+      {
+        "binStart": 5,
+        "binEnd": 6,
+        "count": 103,
+        "percentage": 1.56
+      },
+      {
+        "binStart": 6,
+        "binEnd": 7,
+        "count": 18,
+        "percentage": 0.27
+      },
+      {
+        "binStart": 7,
+        "binEnd": 8,
+        "count": 8,
+        "percentage": 0.12
+      }
+    ],
+    "examScore": [
+      {
+        "binStart": 5.5,
+        "binEnd": 5.96,
+        "count": 68,
+        "percentage": 1.03
+      },
+      {
+        "binStart": 5.96,
+        "binEnd": 6.42,
+        "count": 1384,
+        "percentage": 20.95
+      },
+      {
+        "binStart": 6.42,
+        "binEnd": 6.88,
+        "count": 2906,
+        "percentage": 43.98
+      },
+      {
+        "binStart": 6.88,
+        "binEnd": 7.34,
+        "count": 2019,
+        "percentage": 30.56
+      },
+      {
+        "binStart": 7.34,
+        "binEnd": 7.8,
+        "count": 175,
+        "percentage": 2.65
+      },
+      {
+        "binStart": 7.8,
+        "binEnd": 8.26,
+        "count": 16,
+        "percentage": 0.24
+      },
+      {
+        "binStart": 8.26,
+        "binEnd": 8.72,
+        "count": 11,
+        "percentage": 0.17
+      },
+      {
+        "binStart": 8.72,
+        "binEnd": 9.18,
+        "count": 7,
+        "percentage": 0.11
+      },
+      {
+        "binStart": 9.18,
+        "binEnd": 9.64,
+        "count": 11,
+        "percentage": 0.17
+      },
+      {
+        "binStart": 9.64,
+        "binEnd": 10.1,
+        "count": 10,
+        "percentage": 0.15
+      }
+    ]
+  },
+  "outliers": {
+    "hours_studied": {
+      "feature": "hours_studied",
+      "method": "IQR (1.5x)",
+      "lowerBound": 4,
+      "upperBound": 36,
+      "outlierCount": 43,
+      "outlierPercentage": 0.65,
+      "outlierValues": "43 values (too many to list)"
+    },
+    "attendance": {
+      "feature": "attendance",
+      "method": "IQR (1.5x)",
+      "lowerBound": 40,
+      "upperBound": 120,
+      "outlierCount": 0,
+      "outlierPercentage": 0,
+      "outlierValues": []
+    },
+    "previous_scores": {
+      "feature": "previous_scores",
+      "method": "IQR (1.5x)",
+      "lowerBound": 2.55,
+      "upperBound": 12.55,
+      "outlierCount": 0,
+      "outlierPercentage": 0,
+      "outlierValues": []
+    },
+    "sleep_hours": {
+      "feature": "sleep_hours",
+      "method": "IQR (1.5x)",
+      "lowerBound": 3,
+      "upperBound": 11,
+      "outlierCount": 0,
+      "outlierPercentage": 0,
+      "outlierValues": []
+    },
+    "tutoring_sessions": {
+      "feature": "tutoring_sessions",
+      "method": "IQR (1.5x)",
+      "lowerBound": -0.5,
+      "upperBound": 3.5,
+      "outlierCount": 430,
+      "outlierPercentage": 6.51,
+      "outlierValues": "430 values (too many to list)"
+    }
+  },
+  "correlationMatrix": {
+    "hours_studied": {
+      "hours_studied": 1,
+      "attendance": -0.0099,
+      "previous_scores": 0.0248,
+      "sleep_hours": 0.011,
+      "tutoring_sessions": -0.0143,
+      "examScore": 0.4455
+    },
+    "attendance": {
+      "hours_studied": -0.0099,
+      "attendance": 1,
+      "previous_scores": -0.0202,
+      "sleep_hours": -0.0159,
+      "tutoring_sessions": 0.0143,
+      "examScore": 0.5811
+    },
+    "previous_scores": {
+      "hours_studied": 0.0248,
+      "attendance": -0.0202,
+      "previous_scores": 1,
+      "sleep_hours": -0.0218,
+      "tutoring_sessions": -0.0131,
+      "examScore": 0.1751
+    },
+    "sleep_hours": {
+      "hours_studied": 0.011,
+      "attendance": -0.0159,
+      "previous_scores": -0.0218,
+      "sleep_hours": 1,
+      "tutoring_sessions": -0.0122,
+      "examScore": -0.017
+    },
+    "tutoring_sessions": {
+      "hours_studied": -0.0143,
+      "attendance": 0.0143,
+      "previous_scores": -0.0131,
+      "sleep_hours": -0.0122,
+      "tutoring_sessions": 1,
+      "examScore": 0.1565
+    },
+    "examScore": {
+      "hours_studied": 0.4455,
+      "attendance": 0.5811,
+      "previous_scores": 0.1751,
+      "sleep_hours": -0.017,
+      "tutoring_sessions": 0.1565,
+      "examScore": 1
+    }
+  },
+  "featuresByClass": {
+    "hours_studied": {
+      "feature": "hours_studied",
+      "label": "Số giờ tự học/tuần",
+      "atRisk": {
+        "count": 1452,
+        "min": 1,
+        "max": 29,
+        "mean": 15.9125,
+        "median": 16,
+        "std": 5.1348,
+        "variance": 26.3663,
+        "q1": 12,
+        "q3": 20,
+        "iqr": 8,
+        "mode": 15,
+        "skewness": -0.1046,
+        "kurtosis": -0.2449
+      },
+      "lowRisk": {
+        "count": 5155,
+        "min": 1,
+        "max": 44,
+        "mean": 21.1197,
+        "median": 21,
+        "std": 5.7099,
+        "variance": 32.6031,
+        "q1": 17,
+        "q3": 25,
+        "iqr": 8,
+        "mode": 23,
+        "skewness": 0.0198,
+        "kurtosis": 0.0922
+      },
+      "meanDifference": 5.2072
+    },
+    "attendance": {
+      "feature": "attendance",
+      "label": "Tỷ lệ chuyên cần (%)",
+      "atRisk": {
+        "count": 1452,
+        "min": 60,
+        "max": 100,
+        "mean": 69.2321,
+        "median": 67,
+        "std": 7.4453,
+        "variance": 55.433,
+        "q1": 63,
+        "q3": 73,
+        "iqr": 10,
+        "mode": 61,
+        "skewness": 1.0413,
+        "kurtosis": 0.755
+      },
+      "lowRisk": {
+        "count": 5155,
+        "min": 60,
+        "max": 100,
+        "mean": 83.0041,
+        "median": 84,
+        "std": 10.6574,
+        "variance": 113.5808,
+        "q1": 75,
+        "q3": 92,
+        "iqr": 17,
+        "mode": 98,
+        "skewness": -0.2481,
+        "kurtosis": -0.9981
+      },
+      "meanDifference": 13.772
+    },
+    "previous_scores": {
+      "feature": "previous_scores",
+      "label": "Điểm trung bình trước đó (0-10)",
+      "atRisk": {
+        "count": 1452,
+        "min": 5,
+        "max": 10,
+        "mean": 7.1371,
+        "median": 7,
+        "std": 1.4095,
+        "variance": 1.9868,
+        "q1": 5.9,
+        "q3": 8.3,
+        "iqr": 2.4,
+        "mode": 5.4,
+        "skewness": 0.3157,
+        "kurtosis": -1.0341
+      },
+      "lowRisk": {
+        "count": 5155,
+        "min": 5,
+        "max": 10,
+        "mean": 7.6113,
+        "median": 7.6,
+        "std": 1.4311,
+        "variance": 2.0481,
+        "q1": 6.4,
+        "q3": 8.9,
+        "iqr": 2.5,
+        "mode": 9.6,
+        "skewness": -0.0919,
+        "kurtosis": -1.1736
+      },
+      "meanDifference": 0.4742
+    },
+    "sleep_hours": {
+      "feature": "sleep_hours",
+      "label": "Số giờ ngủ trung bình/ngày",
+      "atRisk": {
+        "count": 1452,
+        "min": 4,
+        "max": 10,
+        "mean": 7.0434,
+        "median": 7,
+        "std": 1.465,
+        "variance": 2.1462,
+        "q1": 6,
+        "q3": 8,
+        "iqr": 2,
+        "mode": 7,
+        "skewness": 0.0064,
+        "kurtosis": -0.5409
+      },
+      "lowRisk": {
+        "count": 5155,
+        "min": 4,
+        "max": 10,
+        "mean": 7.025,
+        "median": 7,
+        "std": 1.4688,
+        "variance": 2.1575,
+        "q1": 6,
+        "q3": 8,
+        "iqr": 2,
+        "mode": 7,
+        "skewness": -0.0322,
+        "kurtosis": -0.4945
+      },
+      "meanDifference": -0.0184
+    },
+    "tutoring_sessions": {
+      "feature": "tutoring_sessions",
+      "label": "Số buổi phụ đạo/tháng",
+      "atRisk": {
+        "count": 1452,
+        "min": 0,
+        "max": 7,
+        "mean": 1.1901,
+        "median": 1,
+        "std": 1.1033,
+        "variance": 1.2173,
+        "q1": 0,
+        "q3": 2,
+        "iqr": 2,
+        "mode": 1,
+        "skewness": 0.9456,
+        "kurtosis": 0.9806
+      },
+      "lowRisk": {
+        "count": 5155,
+        "min": 0,
+        "max": 8,
+        "mean": 1.5792,
+        "median": 1,
+        "std": 1.2508,
+        "variance": 1.5644,
+        "q1": 1,
+        "q3": 2,
+        "iqr": 1,
+        "mode": 1,
+        "skewness": 0.7704,
+        "kurtosis": 0.5542
+      },
+      "meanDifference": 0.3891
+    }
+  },
+  "insights": [
+    {
+      "type": "success",
+      "category": "Data Quality",
+      "message": "Dataset không có missing values - chất lượng dữ liệu tốt."
+    },
+    {
+      "type": "warning",
+      "category": "Class Distribution",
+      "message": "Dữ liệu mất cân bằng với tỷ lệ 3.55:1 (safe:risk). Có thể ảnh hưởng đến hiệu năng model."
+    },
+    {
+      "type": "info",
+      "category": "Correlation",
+      "message": "Đặc trưng \"Tỷ lệ chuyên cần (%)\" có tương quan mạnh nhất với điểm thi (r = 0.5811)."
+    },
+    {
+      "type": "info",
+      "category": "Feature Analysis",
+      "message": "\"Số giờ tự học/tuần\" có sự khác biệt đáng kể giữa 2 nhóm: nhóm nguy cơ thấp trung bình cao hơn 5.21 so với nhóm nguy cơ cao."
+    },
+    {
+      "type": "info",
+      "category": "Feature Analysis",
+      "message": "\"Số buổi phụ đạo/tháng\" có sự khác biệt đáng kể giữa 2 nhóm: nhóm nguy cơ thấp trung bình cao hơn 0.39 so với nhóm nguy cơ cao."
+    },
+    {
+      "type": "warning",
+      "category": "Outliers",
+      "message": "\"Số buổi phụ đạo/tháng\" có 6.51% outliers - cân nhắc xử lý."
+    },
+    {
+      "type": "info",
+      "category": "Distribution",
+      "message": "Phân bố điểm thi lệch phải (right-skewed) với skewness = 1.6444."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+══════════════════════════════════════════════════════════════════════
+        BÁO CÁO PHÂN TÍCH DỮ LIỆU VÀ ĐÁNH GIÁ MÔ HÌNH
+        Đề tài 13: Hệ thống Dự đoán Kết quả Học tập
+══════════════════════════════════════════════════════════════════════
+Ngày tạo: 23:25:43 22/12/2026
+
+1. THÔNG TIN DATASET
+──────────────────────────────────────────────────────────────────────
+   - Tên: Student Performance Factors (Kaggle)
+   - Số lượng: 6,607 bản ghi
+   - Số đặc trưng: 5
+   - Biến mục tiêu: Điểm thi cuối kỳ (thang 10)
+   - Ngưỡng nguy cơ: Điểm < 6.5
+
+2. KIỂM TRA DỮ LIỆU THIẾU (MISSING VALUES)
+──────────────────────────────────────────────────────────────────────
+   ✓ Không có missing values - Dữ liệu đầy đủ
+
+3. PHÂN BỐ LỚP (CLASS DISTRIBUTION)
+──────────────────────────────────────────────────────────────────────
+   - Nguy cơ thấp (điểm >= 6.5): 5155 (78.02%)
+   - Nguy cơ cao (điểm < 6.5): 1452 (21.98%)
+   - Tỷ lệ mất cân bằng: 3.55:1
+   - Đánh giá: Dữ liệu MẤT CÂN BẰNG
+
+4. THỐNG KÊ MÔ TẢ CÁC ĐẶC TRƯNG
+──────────────────────────────────────────────────────────────────────
+   Số giờ tự học/tuần:
+      Min: 1 | Max: 44 | Mean: 19.9753 | Median: 20
+      Std: 5.9901 | Q1: 16 | Q3: 24
+
+   Tỷ lệ chuyên cần (%):
+      Min: 60 | Max: 100 | Mean: 79.9774 | Median: 80
+      Std: 11.5466 | Q1: 70 | Q3: 90
+
+   Điểm trung bình trước đó (0-10):
+      Min: 5 | Max: 10 | Mean: 7.5071 | Median: 7.5
+      Std: 1.4399 | Q1: 6.3 | Q3: 8.8
+
+   Số giờ ngủ trung bình/ngày:
+      Min: 4 | Max: 10 | Mean: 7.0291 | Median: 7
+      Std: 1.468 | Q1: 6 | Q3: 8
+
+   Số buổi phụ đạo/tháng:
+      Min: 0 | Max: 8 | Mean: 1.4937 | Median: 1
+      Std: 1.2305 | Q1: 1 | Q3: 2
+
+5. THỐNG KÊ ĐIỂM THI (BIẾN MỤC TIÊU)
+──────────────────────────────────────────────────────────────────────
+   Min: 5.5 | Max: 10.1
+   Mean: 6.7236 | Median: 6.7
+   Std: 0.389 | Variance: 0.1513
+   Skewness: 1.6444 | Kurtosis: 10.5665
+   Q1: 6.5 | Q3: 6.9 | IQR: 0.4
+
+6. TƯƠNG QUAN VỚI ĐIỂM THI
+──────────────────────────────────────────────────────────────────────
+   Tỷ lệ chuyên cần (%)           r =  0.5811 (Mạnh)
+   Số giờ tự học/tuần             r =  0.4455 (Trung bình)
+   Điểm trung bình trước đó (0-10) r =  0.1751 (Yếu)
+   Số buổi phụ đạo/tháng          r =  0.1565 (Yếu)
+   Số giờ ngủ trung bình/ngày     r = -0.0170 (Yếu)
+
+7. PHÁT HIỆN OUTLIERS (IQR Method)
+──────────────────────────────────────────────────────────────────────
+   Số giờ tự học/tuần:
+      Số outliers: 43 (0.65%)
+      Ngưỡng: [4, 36]
+   Số buổi phụ đạo/tháng:
+      Số outliers: 430 (6.51%)
+      Ngưỡng: [-0.5, 3.5]
+
+8. KẾT QUẢ ĐÁNH GIÁ MÔ HÌNH
+──────────────────────────────────────────────────────────────────────
+   Mô hình tốt nhất: XGBoost
+   Tiêu chí chọn: F1 Score cao nhất trên validation set
+
+   Kết quả trên TEST SET:
+   ------------------------------------------------------------------
+   | Mô hình                       | Accuracy | Precision | Recall |   F1   |
+   ------------------------------------------------------------------
+   | Decision Tree                    |   80.8%  |    86.0%  | 14.8%  | 25.3%  |
+   | XGBoost                          |   88.5%  |    78.5%  | 65.5%  | 71.4%  |
+   | K-Means + majority classifier    |   78.0%  |     0.0%  |  0.0%  |  0.0%  |
+   ------------------------------------------------------------------
+
+9. INSIGHTS VÀ KHUYẾN NGHỊ
+──────────────────────────────────────────────────────────────────────
+   [OK] Dataset không có missing values - chất lượng dữ liệu tốt.
+   [!!] Dữ liệu mất cân bằng với tỷ lệ 3.55:1 (safe:risk). Có thể ảnh hưởng đến hiệu năng model.
+   [i] Đặc trưng "Tỷ lệ chuyên cần (%)" có tương quan mạnh nhất với điểm thi (r = 0.5811).
+   [i] "Số giờ tự học/tuần" có sự khác biệt đáng kể giữa 2 nhóm: nhóm nguy cơ thấp trung bình cao hơn 5.21 so với nhóm nguy cơ cao.
+   [i] "Số buổi phụ đạo/tháng" có sự khác biệt đáng kể giữa 2 nhóm: nhóm nguy cơ thấp trung bình cao hơn 0.39 so với nhóm nguy cơ cao.
+   [!!] "Số buổi phụ đạo/tháng" có 6.51% outliers - cân nhắc xử lý.
+   [i] Phân bố điểm thi lệch phải (right-skewed) với skewness = 1.6444.
+
+══════════════════════════════════════════════════════════════════════
+                           --- HẾT BÁO CÁO ---
+══════════════════════════════════════════════════════════════════════
