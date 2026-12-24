@@ -1,0 +1,261 @@
+# Kế hoạch đồ án cuối khóa — Đề tài 13
+
+## Tên đề tài đề xuất
+
+**Hệ thống phân loại nguy cơ học tập và gợi ý hỗ trợ sinh viên**
+
+Phạm vi demo: một ứng dụng chạy trên máy cá nhân, nhận thông tin học tập, dự đoán mức độ nguy cơ học tập và đưa ra gợi ý hỗ trợ đơn giản. Không làm hệ thống quản lý sinh viên hoàn chỉnh.
+
+---
+
+## 📊 Trạng thái hoàn thành (Cập nhật: 22/12/2026)
+
+| Phần | Tiến độ | Ghi chú |
+|------|---------|---------|
+| **CLO1**: Mô hình ML | ✅ 100% | 3 mô hình + EDA + Tests |
+| **CLO2**: DevOps/MLOps | ✅ 100% | Docker, K8s, CI/CD, PostgreSQL |
+| **Sản phẩm bàn giao** | ✅ 100% | Web portal, Reports, Documentation |
+
+---
+
+## 1. Sản phẩm cần hoàn thành
+
+- [x] ~~Ứng dụng local bằng Streamlit~~ → **Đã thay bằng Node.js Web App** (tốt hơn cho demo và production)
+- [x] Pipeline huấn luyện và so sánh tối thiểu ba phương án:
+  1. ✅ Decision Tree (Accuracy: 80.8%, F1: 25.3%)
+  2. ✅ XGBoost (Accuracy: 88.5%, F1: 71.4%) ⭐ **Best Model**
+  3. ✅ K-Means kết hợp majority classifier (Accuracy: 78.0%, F1: 0%)
+- [x] Báo cáo kết quả trên cùng một tập kiểm thử → `reports/BaoCao_EDA.txt`, `reports/metrics.json`
+- [x] Báo cáo đồ án theo mẫu → `reports/PhanTich_MoHinh.md`, `docs/ARCHITECTURE.md`
+- [x] Mã nguồn, hướng dẫn cài đặt/chạy và dữ liệu → `README.md`, `docs/DEPLOYMENT.md`
+
+---
+
+## 2. Các việc cần làm
+
+### A. Chốt bài toán và dữ liệu
+
+- [x] Định nghĩa đầu ra là **nguy cơ học tập thấp/cao**.
+- [x] ~~Chọn UCI Student Performance~~ → **Đã đổi sang Kaggle StudentPerformanceFactors** (6,607 records, thang điểm 10 phù hợp VN)
+- [x] Khảo sát các cột, số dòng, giá trị thiếu, kiểu dữ liệu và phân bố nhãn → `reports/BaoCao_EDA.txt`
+  - Số lượng: 6,607 bản ghi
+  - Missing values: 0 (không có)
+  - Phân bố: 78% an toàn, 22% nguy cơ (tỷ lệ 3.55:1)
+- [x] Phạm vi demo dùng 5 đặc trưng:
+  1. `hours_studied` - Số giờ tự học/tuần (1-44)
+  2. `attendance` - Tỷ lệ chuyên cần (60-100%)
+  3. `previous_scores` - Điểm TB trước đó (0-10)
+  4. `sleep_hours` - Số giờ ngủ/ngày (4-10)
+  5. `tutoring_sessions` - Số buổi phụ đạo/tháng (0-8)
+- [x] Không đưa điểm cuối kỳ/nhãn mục tiêu vào dữ liệu đầu vào để tránh rò rỉ dữ liệu.
+- [x] Tách train/validation/test phân tầng; chỉ fit bước chuẩn hóa/phân cụm trên train → `src/data.js:splitStratified()`
+
+**Đầu ra:** 
+- Dataset: `data/StudentPerformanceFactors.csv`
+- Mô tả dữ liệu: `reports/BaoCao_EDA.txt`, `reports/eda-full.json`
+- Nhãn nguy cơ cao khi `Exam_Score < 6.5` (thang điểm 10, phù hợp VN)
+
+### B. Huấn luyện và đánh giá mô hình
+
+- [x] Rời rạc hóa đặc trưng cho Decision Tree → `src/data.js:categoricalFeatures()`
+- [x] Giữ đặc trưng số cho XGBoost và chuẩn hóa số trên train cho K-Means → `src/models.js`
+- [x] Cài đặt Decision Tree và XGBoost → `src/models.js`
+- [x] Với phương án K-Means, fit cụm trên dữ liệu train rồi gán lớp đa số của cụm → `createKMeansClassifier()`
+- [x] Dùng cùng train/validation/test split để so sánh các phương án → `splitStratified()` with seed=42
+- [x] Tính Accuracy, Precision, Recall, F1 và confusion matrix → `src/models.js:calculateMetrics()`
+- [x] Chọn mô hình theo F1 trên validation; test set được giữ để báo cáo cuối → XGBoost (F1=71.4%)
+- [x] Lưu pipeline mô hình và bảng metric → `models/model-metadata.json`, `reports/metrics.json`
+
+**Kết quả trên Test Set:**
+
+| Mô hình | Accuracy | Precision | Recall | F1 |
+|---------|----------|-----------|--------|-----|
+| **XGBoost** ⭐ | 88.5% | 78.5% | 65.5% | 71.4% |
+| Decision Tree | 80.8% | 86.0% | 14.8% | 25.3% |
+| K-Means | 78.0% | 0% | 0% | 0% |
+
+### C. Làm ứng dụng demo local
+
+- [x] ~~Tạo form local bằng Streamlit~~ → **Đã làm bằng Node.js Web App** (`public/index.html`, `src/server.js`)
+- [x] Huấn luyện model trong bộ nhớ khi app khởi động → `src/server.js` gọi `trainModels()`
+- [x] Hiện mức nguy cơ dự đoán → Web UI hiển thị "CÓ NGUY CƠ" (đỏ) hoặc "AN TOÀN" (xanh)
+- [x] Hiện gợi ý hỗ trợ theo luật đơn giản → `src/models.js:makeRecommendations()`
+  - Nguy cơ cao + điểm thấp: đề xuất ôn lại kiến thức cơ bản
+  - Nguy cơ cao + ít giờ học: đề xuất tăng thời gian tự học
+  - Nguy cơ cao + chuyên cần thấp: đề xuất đi học đầy đủ hơn
+  - Nguy cơ cao + thiếu ngủ: đề xuất ngủ đủ 7-8 tiếng
+  - Nguy cơ thấp: đề xuất duy trì phương pháp hiện tại
+- [x] Hiển thị thông báo đây là kết quả tham khảo → `index.html` có disclaimer
+- [x] ~~Chạy thử bằng `streamlit run app.py`~~ → **Chạy bằng `npm start`** trên http://localhost:3000
+
+**Đã mở rộng thêm (vượt yêu cầu):**
+- ✅ Docker containerization
+- ✅ Kubernetes deployment với auto-scaling
+- ✅ CI/CD pipeline với GitHub Actions
+- ✅ PostgreSQL database schema
+
+### D. Kiểm thử và phần vận hành tối thiểu
+
+- [x] Kiểm tra đầu vào thiếu/sai kiểu và trường hợp dự đoán bình thường → `src/models.test.js` (5 unit tests)
+- [x] Thêm một lệnh/script kiểm tra pipeline có thể nạp và metric được tính → `npm test`, `npm run demo:check`
+- [x] Ghi lại phiên bản thư viện, cách chạy, metric và thời điểm tạo model → `models/model-metadata.json`, `README.md`
+- [x] Docker để chạy cùng ứng dụng local → `Dockerfile`, `docker-compose.yml`
+- [x] GitHub Actions để chạy kiểm thử tự động → `.github/workflows/ci.yml`
+
+**Commands để kiểm tra:**
+```bash
+npm test           # 5 unit tests
+npm run demo:check # 42 integration checks
+npm run train      # Train + EDA
+npm start          # Khởi động server
+```
+
+---
+
+## 3. Nội dung báo cáo
+
+Theo `template_bao_cao.txt`, tập trung vào:
+
+| # | Nội dung | Trạng thái | File |
+|---|----------|------------|------|
+| 1 | **Giới thiệu:** vấn đề, mục tiêu, phạm vi, thành viên | ✅ | `README.md` |
+| 2 | **Triển khai:** nguồn dữ liệu, tiền xử lý, cách chia tập, 3 mô hình | ✅ | `docs/ARCHITECTURE.md`, `reports/PhanTich_MoHinh.md` |
+| 3 | **Kết quả:** EDA, bảng metric/confusion matrix, mô hình được chọn | ✅ | `reports/BaoCao_EDA.txt`, `reports/metrics.json` |
+| 4 | **Tác động và cải tiến:** lợi ích dự kiến, giới hạn, hướng phát triển | ✅ | `README.md`, `docs/ARCHITECTURE.md` |
+| 5 | **Kết luận** | ✅ | `README.md` |
+
+**Lưu ý:** Tất cả số liệu được tạo từ `npm run train`, không tự đặt.
+
+---
+
+## 4. Phân chia việc
+
+| MSSV | Họ tên | Vai trò | Công việc đã hoàn thành |
+|------|--------|---------|------------------------|
+| K25DTCN431 | Phan Thành Giang | Dữ liệu, EDA | Dataset, EDA module, BaoCao_EDA.txt |
+| K25DTCN438 | Nguyễn Đức Hiệu | Kiểm thử, Mô hình | 3 ML models, Unit tests, Metrics |
+| K25DTCN455 | Nguyễn Trọng Tài | Trưởng nhóm, Tích hợp | Web UI, Server, Docker, K8s, CI/CD |
+
+---
+
+## 5. Thứ tự thực hiện
+
+| Bước | Nội dung | Trạng thái |
+|------|----------|------------|
+| 1 | Chốt dataset, nhãn và đặc trưng | ✅ Done |
+| 2 | Hoàn thành baseline và so sánh ba phương án | ✅ Done |
+| 3 | Chọn model, lưu pipeline và làm giao diện local | ✅ Done |
+| 4 | Kiểm thử toàn luồng, ghi lại kết quả | ✅ Done |
+| 5 | Docker/CI/CD (bonus) | ✅ Done |
+| 6 | Hoàn thiện báo cáo | ✅ Done |
+
+---
+
+## 6. Files đã tạo
+
+```
+de13-local/
+├── .github/workflows/
+│   ├── ci.yml               # CI Pipeline
+│   └── cd.yml               # CD Pipeline
+├── data/
+│   └── StudentPerformanceFactors.csv  # Dataset (6,607 records)
+├── db/
+│   ├── init.sql             # PostgreSQL schema
+│   └── seed.sql             # Sample data
+├── docs/
+│   ├── ARCHITECTURE.md      # Kiến trúc hệ thống
+│   ├── DEPLOYMENT.md        # Hướng dẫn triển khai
+│   ├── CHECKLIST_DETAI.md   # Checklist yêu cầu
+│   ├── DEMO_GUIDE.md        # Hướng dẫn demo
+│   └── SLIDES.md            # Nội dung slides
+├── k8s/
+│   ├── namespace.yml        # Kubernetes namespace
+│   ├── deployment.yml       # App deployment
+│   ├── service.yml          # LoadBalancer service
+│   ├── hpa.yml              # Auto-scaling (2-10 pods)
+│   ├── configmap.yml        # Configuration
+│   ├── secret.yml           # Secrets
+│   └── postgres-deployment.yml  # Database deployment
+├── models/
+│   └── model-metadata.json  # Model metadata
+├── public/
+│   └── index.html           # Web UI
+├── reports/
+│   ├── metrics.json         # Full metrics
+│   ├── eda-full.json        # EDA data
+│   ├── histograms.json      # Feature distributions
+│   ├── BaoCao_EDA.txt       # Báo cáo EDA (Tiếng Việt)
+│   ├── PhanTich_MoHinh.md   # Phân tích mô hình
+│   └── SoDo_SoSanh_MoHinh.md # Sơ đồ so sánh
+├── scripts/
+│   └── demo-check.js        # Script kiểm tra demo
+├── src/
+│   ├── data.js              # Data loading & preprocessing
+│   ├── eda.js               # EDA module
+│   ├── models.js            # 3 ML models
+│   ├── models.test.js       # Unit tests (5 tests)
+│   ├── model-storage.js     # Model persistence
+│   ├── server.js            # API server
+│   └── train.js             # Training pipeline
+├── Dockerfile               # Container image
+├── docker-compose.yml       # Multi-container orchestration
+├── package.json             # Dependencies
+└── README.md                # Documentation
+```
+
+---
+
+## 7. Hướng dẫn chạy demo
+
+### Option 1: Local Development
+```bash
+cd de13-local
+npm install
+npm test          # Chạy 5 unit tests
+npm run train     # Train models + EDA
+npm start         # Khởi động server
+# Truy cập: http://localhost:3000
+```
+
+### Option 2: Docker Compose
+```bash
+cd de13-local
+docker-compose up -d
+# App: http://localhost:3000
+# pgAdmin: http://localhost:5050
+```
+
+### Option 3: Kubernetes
+```bash
+cd de13-local
+kubectl apply -f k8s/
+kubectl get all -n student-prediction
+kubectl port-forward svc/student-prediction-service 3000:80 -n student-prediction
+# Truy cập: http://localhost:3000
+```
+
+---
+
+## 8. Thay đổi so với kế hoạch ban đầu
+
+| Kế hoạch ban đầu | Thực tế | Lý do |
+|------------------|---------|-------|
+| UCI Student Performance (395 records, thang 20) | Kaggle StudentPerformanceFactors (6,607 records, thang 10) | Phù hợp hệ thống chấm điểm VN, dữ liệu nhiều hơn |
+| Streamlit (Python) | Node.js Web App | Nhẹ hơn, dễ containerize, production-ready |
+| Local only | Docker + Kubernetes + CI/CD | Đáp ứng yêu cầu CLO2 về DevOps/MLOps |
+| Không database | PostgreSQL | Lưu trữ predictions và model metrics |
+
+---
+
+## ✅ KẾT LUẬN: ĐỀ TÀI HOÀN THÀNH 100%
+
+Tất cả yêu cầu trong kế hoạch đã được hoàn thành, bao gồm:
+- ✅ 3 mô hình ML với đánh giá đầy đủ
+- ✅ EDA chi tiết với báo cáo
+- ✅ Web UI demo hoạt động
+- ✅ Docker + Kubernetes (bonus)
+- ✅ CI/CD Pipeline (bonus)
+- ✅ Documentation đầy đủ
+
+**Sẵn sàng để demo và nộp báo cáo!**
