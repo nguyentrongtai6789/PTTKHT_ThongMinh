@@ -154,13 +154,14 @@ Trong môi trường giáo dục đại học, việc xác định sớm sinh vi
 
 #### Chia dữ liệu (Stratified Split)
 
-```
-Tổng: 6,607 bản ghi
-├── Training Set: 60% (3,964 bản ghi)
-├── Validation Set: 20% (1,322 bản ghi)
-└── Test Set: 20% (1,321 bản ghi)
-
-Stratified: Giữ nguyên tỷ lệ 78% safe / 22% risk trong mỗi tập
+```mermaid
+flowchart TD
+    A["Tổng: 6,607 bản ghi"] --> B["Training Set<br/>60% · 3,964 bản ghi"]
+    A --> C["Validation Set<br/>20% · 1,322 bản ghi"]
+    A --> D["Test Set<br/>20% · 1,321 bản ghi"]
+    B -.-> E["Stratified split:<br/>mỗi tập giữ tỷ lệ 78% Safe / 22% Risk"]
+    C -.-> E
+    D -.-> E
 ```
 
 #### Ba mô hình Machine Learning
@@ -226,102 +227,53 @@ const clusterLabels = clusters.map(cluster =>
 
 #### Training Pipeline
 
-```
-┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
-│   CSV    │───▶│   Load   │───▶│   EDA    │───▶│  Split   │───▶│  Train   │
-│   Data   │    │  & Clean │    │ Analysis │    │   Data   │    │  Models  │
-└──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
-                                                                      │
-                                                                      ▼
-┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
-│  Select  │◀───│  Compare │◀───│ Evaluate │◀───│   Test   │◀───│   Save   │
-│   Best   │    │  Models  │    │ Metrics  │    │   Set    │    │  Models  │
-└──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
+```mermaid
+flowchart LR
+    A[CSV Data] --> B[Load & Clean]
+    B --> C[EDA Analysis]
+    C --> D[Split Data]
+    D --> E[Train Models]
+    E --> F[Save Models]
+    F --> G[Test Set]
+    G --> H[Evaluate Metrics]
+    H --> I[Compare Models]
+    I --> J[Select Best Model]
 ```
 
 #### Prediction Pipeline
 
-```
-┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
-│   User   │───▶│  Validate│───▶│  Select  │───▶│  Predict │───▶│  Return  │
-│   Input  │    │   Input  │    │  Model   │    │   Risk   │    │  Result  │
-└──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
-                                                                      │
-                                                                      ▼
-                                                               ┌──────────┐
-                                                               │ Generate │
-                                                               │ Recommend│
-                                                               └──────────┘
+```mermaid
+flowchart LR
+    A[User Input] --> B[Validate Input]
+    B --> C[Select Model]
+    C --> D[Predict Risk]
+    D --> E[Return Result]
+    E --> F[Generate Recommendations]
 ```
 
 ### 2.4. Sơ đồ hệ thống
 
 #### Kiến trúc tổng quan
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                            SYSTEM ARCHITECTURE                               │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-                              ┌──────────────┐
-                              │    Users     │
-                              │  (Browser)   │
-                              └──────┬───────┘
-                                     │ HTTP
-                                     ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           KUBERNETES CLUSTER                                 │
-│  ┌─────────────────────────────────────────────────────────────────────┐   │
-│  │                         LOAD BALANCER                                │   │
-│  └─────────────────────────────┬───────────────────────────────────────┘   │
-│                                │                                            │
-│  ┌─────────────────────────────▼───────────────────────────────────────┐   │
-│  │                    APPLICATION LAYER (HPA: 2-10 pods)               │   │
-│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐                 │   │
-│  │  │  Pod 1  │  │  Pod 2  │  │  ...    │  │  Pod N  │                 │   │
-│  │  │ Node.js │  │ Node.js │  │         │  │ Node.js │                 │   │
-│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘                 │   │
-│  └─────────────────────────────┬───────────────────────────────────────┘   │
-│                                │                                            │
-│  ┌─────────────────────────────▼───────────────────────────────────────┐   │
-│  │                         DATA LAYER                                   │   │
-│  │  ┌─────────────────────┐       ┌─────────────────────┐              │   │
-│  │  │     PostgreSQL      │       │    Model Storage    │              │   │
-│  │  └─────────────────────┘       └─────────────────────┘              │   │
-│  └─────────────────────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-                              ┌──────────────┐
-                              │   CI/CD      │
-                              │   GitHub     │
-                              │   Actions    │
-                              └──────────────┘
+```mermaid
+flowchart TB
+    U[Users / Browser] -->|HTTP| LB[Load Balancer]
+    subgraph K8s[Kubernetes Cluster]
+      LB --> APP[Application Layer<br/>Node.js · HPA 2-10 pods]
+      APP --> DB[Data Layer<br/>PostgreSQL]
+      APP --> MS[Model Storage]
+    end
+    CI[CI/CD<br/>GitHub Actions] --> K8s
 ```
 
 #### Component Diagram
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   PUBLIC/UI     │     │   SRC/API       │     │   SRC/ML        │
-│                 │     │                 │     │                 │
-│  index.html     │────▶│  server.js      │────▶│  models.js      │
-│  (Frontend)     │     │  (REST API)     │     │  (ML Models)    │
-│                 │     │                 │     │                 │
-│  - Form input   │     │  Endpoints:     │     │  - Decision Tree│
-│  - Results      │     │  - GET /        │     │  - XGBoost      │
-│                 │     │  - GET /health  │     │  - K-Means      │
-│                 │     │  - POST /predict│     │                 │
-└─────────────────┘     └────────┬────────┘     └────────┬────────┘
-                                 │                       │
-                                 ▼                       ▼
-                        ┌─────────────────┐     ┌─────────────────┐
-                        │   SRC/DATA      │     │   SRC/EDA       │
-                        │                 │     │                 │
-                        │  data.js        │     │  eda.js         │
-                        │  - Load CSV     │     │  - Statistics   │
-                        │  - Transform    │     │  - Correlation  │
-                        │  - Split        │     │  - Outliers     │
-                        └─────────────────┘     └─────────────────┘
+```mermaid
+flowchart LR
+    UI[PUBLIC/UI<br/>index.html<br/>Form · Results] --> API[SRC/API<br/>server.js<br/>REST API]
+    API --> ML[SRC/ML<br/>models.js<br/>Decision Tree · XGBoost · K-Means]
+    API --> DATA[SRC/DATA<br/>data.js<br/>Load · Transform · Split]
+    ML --> EDA[SRC/EDA<br/>eda.js<br/>Statistics · Correlation · Outliers]
 ```
 
 ---
@@ -346,13 +298,10 @@ Kết quả: ✓ Không có missing values - Dữ liệu đầy đủ 100%
 
 #### Phân bố lớp (Class Distribution)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    PHÂN BỐ LỚP                              │
-├─────────────────────────────────────────────────────────────┤
-│  ████████████████████████████████████████  78.0% Safe       │
-│  ████████████                              22.0% Risk       │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+pie title Phân bố lớp
+    "Safe · 5,155 · 78.02%" : 5155
+    "Risk · 1,452 · 21.98%" : 1452
 ```
 
 | Lớp | Số lượng | Tỷ lệ |
@@ -377,12 +326,12 @@ Kết quả: ✓ Không có missing values - Dữ liệu đầy đủ 100%
 
 #### Tương quan với Điểm thi (Correlation)
 
-```
-Tỷ lệ chuyên cần        ████████████████████████  r = 0.5811 (Mạnh)
-Số giờ tự học           █████████████████        r = 0.4455 (Trung bình)
-Điểm TB trước đó        ██████                   r = 0.1751 (Yếu)
-Số buổi phụ đạo         █████                    r = 0.1565 (Yếu)
-Số giờ ngủ              █                        r = -0.0170 (Rất yếu)
+```mermaid
+xychart-beta
+    title "Tương quan với điểm thi"
+    x-axis ["Ngủ", "Phụ đạo", "Điểm trước", "Tự học", "Chuyên cần"]
+    y-axis "Hệ số tương quan" -0.1 --> 0.6
+    bar [-0.0170, 0.1565, 0.1751, 0.4455, 0.5811]
 ```
 
 **Insight quan trọng:**
@@ -460,44 +409,14 @@ TP=0, TN=1023, FP=0, FN=290
 
 #### Màn hình chính (Web UI)
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│          HỆ THỐNG DỰ ĐOÁN KẾT QUẢ HỌC TẬP                      │
-│                     Đề tài 13 - PTIT                            │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  THÔNG TIN HỌC TẬP                                      │   │
-│  │                                                          │   │
-│  │  Số giờ tự học/tuần:        [      15      ] (1-44)     │   │
-│  │  Tỷ lệ chuyên cần (%):      [      75      ] (60-100)   │   │
-│  │  Điểm TB kỳ trước:          [      5.5     ] (0-10)     │   │
-│  │  Số giờ ngủ/ngày:           [      6       ] (4-10)     │   │
-│  │  Số buổi phụ đạo/tháng:     [      0       ] (0-8)      │   │
-│  │                                                          │   │
-│  │                    [ DỰ ĐOÁN ]                           │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │  KẾT QUẢ DỰ ĐOÁN                                        │   │
-│  │                                                          │   │
-│  │  ┌─────────────────────────────────────────────────┐    │   │
-│  │  │            ⚠️ CÓ NGUY CƠ                        │    │   │
-│  │  │         Mô hình: XGBoost                        │    │   │
-│  │  └─────────────────────────────────────────────────┘    │   │
-│  │                                                          │   │
-│  │  KHUYẾN NGHỊ:                                            │   │
-│  │  • Nên củng cố kiến thức các môn trước và làm thêm       │   │
-│  │    bài tập ứng dụng.                                     │   │
-│  │  • Cố gắng duy trì tỷ lệ chuyên cần trên 85%.           │   │
-│  │  • Nên đăng ký lớp phụ đạo hoặc nhờ bạn học giỏi        │   │
-│  │    hỗ trợ.                                               │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                 │
-│  ⚠️ Lưu ý: Đây chỉ là dự đoán tham khảo, không phải kết       │
-│     luận chính thức về năng lực học tập của sinh viên.         │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    APP["HỆ THỐNG DỰ ĐOÁN KẾT QUẢ HỌC TẬP<br/>Đề tài 13 - PTIT"]
+    APP --> FORM["THÔNG TIN HỌC TẬP<br/>Giờ tự học · Chuyên cần · Điểm kỳ trước<br/>Giờ ngủ · Buổi phụ đạo"]
+    FORM --> PREDICT["DỰ ĐOÁN"]
+    PREDICT --> RESULT["KẾT QUẢ DỰ ĐOÁN<br/>⚠️ CÓ NGUY CƠ<br/>Mô hình: XGBoost"]
+    RESULT --> REC["KHUYẾN NGHỊ<br/>Củng cố kiến thức · Duy trì chuyên cần<br/>Đăng ký phụ đạo"]
+    RESULT --> NOTE["Lưu ý: kết quả chỉ mang tính tham khảo"]
 ```
 
 #### API Endpoints
@@ -773,22 +692,20 @@ kubectl port-forward svc/student-prediction-service 3000:80 -n student-predictio
 
 ### B. Cấu trúc thư mục
 
-```
-de13-local/
-├── .github/workflows/     # CI/CD Pipelines
-├── data/                  # Dataset
-├── db/                    # Database scripts
-├── docs/                  # Documentation
-├── k8s/                   # Kubernetes manifests
-├── models/                # Model metadata
-├── public/                # Web UI
-├── reports/               # EDA & metrics reports
-├── scripts/               # Utility scripts
-├── src/                   # Source code
-├── Dockerfile
-├── docker-compose.yml
-├── package.json
-└── README.md
+```mermaid
+flowchart TD
+    ROOT[de13-local/]
+    ROOT --> GITHUB[.github/workflows/]
+    ROOT --> DATA[data/]
+    ROOT --> DB[db/]
+    ROOT --> DOCS[docs/]
+    ROOT --> K8S[k8s/]
+    ROOT --> MODELS[models/]
+    ROOT --> PUBLIC[public/]
+    ROOT --> REPORTS[reports/]
+    ROOT --> SCRIPTS[scripts/]
+    ROOT --> SRC[src/]
+    ROOT --> FILES[Dockerfile · docker-compose.yml · package.json · README.md]
 ```
 
 ### C. Tài liệu tham khảo
